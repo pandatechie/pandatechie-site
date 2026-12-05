@@ -1,0 +1,5 @@
+{
+  "name": "pandatechiewebsite",
+  "compatibility_date": "2026-03-23",
+  "assets": { "directory": "site-build", "not_found_handling": "404-page" }
+}
