@@ -266,34 +266,6 @@ HOME = """
 
 <section class="section">
 <div class="wrap">
-<div class="section-head"><div><span class="tag">[ one workflow ]</span><h2 class="h2">The weekly report, before and after</h2></div></div>
-<div class="flow">
-<div class="before">
-<span class="tag">[ before: __BEFORE_N__ people ]</span>
-<ol>
-<li><span class="n">01</span><span class="t">A rep types the numbers in by hand</span></li>
-<li><span class="n">02</span><span class="t">A manager checks them over email</span></li>
-<li><span class="n">03</span><span class="t">An analyst reconciles two sheets</span></li>
-<li><span class="n">04</span><span class="t">Someone chases the late ones</span></li>
-<li><span class="n">05</span><span class="t">Leadership sees it on Friday</span></li>
-</ol>
-</div>
-<div class="after">
-<span class="tag"><b>[</b> after: 0 people <b>]</b></span>
-<ol>
-<li><span class="n">01</span><span class="t">Data lands from the field system</span></li>
-<li><span class="n">02</span><span class="t">Checks run on their own</span></li>
-<li><span class="n">03</span><span class="t">Reconciliation is a query</span></li>
-<li><span class="n">04</span><span class="t">Nobody chases anybody</span></li>
-<li><span class="n">05</span><span class="t">The report is ready before anyone logs in</span></li>
-</ol>
-</div>
-</div>
-</div>
-</section>
-
-<section class="section">
-<div class="wrap">
 <div class="section-head"><div><span class="tag">[ the route so far ]</span><h2 class="h2">Telecom, auto, pharma</h2></div><a class="link" href="/about/">Read the full story <span>→</span></a></div>
 <ul class="rows">
 <li><span></span><h3 class="h3">Vodafone</h3><p>Telecom. Cut my teeth on scale, across a distributed field organisation.</p></li>
@@ -332,7 +304,6 @@ def render_homepage(posts):
         preview = ([p for p in posts if not p.get('archive')][:1] + [p for p in posts if p.get('archive')][:2])[:3]
     tpl = (HOME.replace('__LOG_CARDS__', ''.join(post_card(p) for p in preview))
                .replace('__ARCHIVE_COUNT__', str(len(posts)))
-               .replace('__BEFORE_N__', '4')
                .replace('__CALENDLY__', CALENDLY).replace('__EMAIL__', EMAIL))
     write('index.html', page_shell('Raghav | Humans are the bottleneck', tpl, active='home'))
 
