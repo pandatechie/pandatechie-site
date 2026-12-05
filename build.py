@@ -76,7 +76,7 @@ def load_posts():
 SOCIALS = [
     ('GitHub', 'https://github.com/pandatechie'),
     ('LinkedIn', 'https://linkedin.com/in/rgvd'),
-    ('Instagram', 'https://instagram.com/pandatechie_'),
+    ('Instagram', 'https://instagram.com/pandatechie.crypto'),
     ('X', 'https://twitter.com/pandatechie_'),
     ('Calendly', CALENDLY),
     ('Email', EMAIL),
