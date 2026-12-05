@@ -1,519 +1,159 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Raghav — Writer & Facilitator</title>
-<meta name="description" content="Raghav — writer and facilitator, cross-industry.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raghav | Humans are the bottleneck</title>
+<meta name="description" content="Raghav. Digital transformation, sales force effectiveness and writing. Humans are the bottleneck.">
+<meta name="theme-color" content="#0a0d14">
+<meta property="og:title" content="Raghav | Humans are the bottleneck">
+<meta property="og:description" content="Raghav. Digital transformation, sales force effectiveness and writing. Humans are the bottleneck.">
+<meta property="og:type" content="website">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">try{ tailwind.config = {
-    darkMode: "class",
-    theme: {
-        extend: {
-            "colors": {
-                "secondary": "#FF6A3D",
-                "surface-container-high": "#232328",
-                "outline": "#77777F",
-                "vibrant-magenta": "#E8598B",
-                "secondary-container": "#5C2A18",
-                "surface-container": "#1C1C21",
-                "on-surface-variant": "#9C9CA3",
-                "electric-azure": "#FF6A3D",
-                "background": "#0B0B0D",
-                "on-secondary": "#0B0B0D",
-                "surface-dim": "#050506",
-                "outline-variant": "#2C2C32",
-                "surface-container-lowest": "#131316",
-                "deep-obsidian": "#FF6A3D",
-                "primary-container": "#1C1B1D",
-                "surface-variant": "#232328",
-                "on-primary": "#0B0B0D",
-                "surface-container-highest": "#2A2A30",
-                "surface-gray": "#1C1C21",
-                "surface-bright": "#0B0B0D",
-                "surface-container-low": "#17171B",
-                "surface": "#0B0B0D",
-                "on-surface": "#F3F3F1",
-                "tertiary": "#F3F3F1",
-                "on-background": "#F3F3F1",
-                "primary": "#F3F3F1",
-                "surface-tint": "#9C9CA3"
-            },
-            "borderRadius": {
-                "DEFAULT": "0.125rem",
-                "lg": "0.25rem",
-                "xl": "0.5rem",
-                "full": "0.75rem"
-            },
-            "spacing": {
-                "gutter": "24px",
-                "container-max": "1280px",
-                "base": "8px",
-                "margin-desktop": "64px",
-                "margin-mobile": "20px"
-            },
-            "fontFamily": {
-                "headline-lg-mobile": ["Hanken Grotesk"],
-                "label-md": ["JetBrains Mono"],
-                "label-sm": ["JetBrains Mono"],
-                "headline-lg": ["Hanken Grotesk"],
-                "body-md": ["Inter"],
-                "body-lg": ["Inter"],
-                "headline-md": ["Hanken Grotesk"],
-                "display-lg": ["Hanken Grotesk"]
-            },
-            "fontSize": {
-                "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
-                "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
-                "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
-                "headline-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
-                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
-                "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
-                "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
-                "display-lg": ["72px", {"lineHeight": "78px", "letterSpacing": "-0.03em", "fontWeight": "800"}]
-            }
-        }
-    }
-}
- }catch(_e){}</script>
-<style>html{ background: #0B0B0D; }
-body{ background: #0B0B0D; }
-::selection{ background: rgba(255,106,61,0.3); color: #F3F3F1; }
-
-/* Custom scrollbar — coral thumb on dark track */
-::-webkit-scrollbar{ width: 10px; }
-::-webkit-scrollbar-track{ background: #0B0B0D; }
-::-webkit-scrollbar-thumb{ background: #3A3A40; border-radius: 6px; }
-::-webkit-scrollbar-thumb:hover{ background: #FF6A3D; }
-html{ scrollbar-color: #3A3A40 #0B0B0D; scrollbar-width: thin; }
-
-.magnetic{ transition: transform .25s cubic-bezier(.3,.8,.4,1); }
-.pandatechie-logo{ cursor: pointer; }
-
-.material-symbols-outlined{
-  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-}
-.glass-header, .glass-card{
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-}
-.glass-card{ background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.08); }
-.ghost-border{ border: 1px solid rgba(255,255,255,0.10); }
-.card-hover{ transition: border-color .3s ease, transform .3s ease; }
-.card-hover:hover{ border-color:#FF6A3D; transform: translateY(-2px); }
-
-/* Grayscale-to-color hover on log/post thumbnails — slick editorial touch */
-.thumb-duotone{ filter: grayscale(0.85) contrast(1.05) brightness(0.9); transition: filter .5s ease, transform .6s ease; }
-.group:hover .thumb-duotone{ filter: grayscale(0) contrast(1) brightness(1); transform: scale(1.03); }
-
-/* Numbered editorial list divider rows */
-.index-row{ border-top: 1px solid rgba(255,255,255,0.08); transition: background .3s ease, padding-left .3s ease; }
-.index-row:hover{ background: rgba(255,255,255,0.02); padding-left: 8px; }
-.index-row:last-child{ border-bottom: 1px solid rgba(255,255,255,0.08); }
-
-/* --- FIX carried over from the original Stitch export: the JS adds .reveal
-   on load and .active on intersect; without this CSS the observer ran and
-   did nothing. --- */
-.reveal{
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1);
-}
-.reveal.active{
-  opacity: 1;
-  transform: translateY(0);
-}
-
-nav{ transition: height .25s ease, box-shadow .25s ease, background-color .25s ease; }
-
-@media (prefers-reduced-motion: reduce){
-  .reveal{ opacity:1; transform:none; transition:none; }
-  *{ animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
-}
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
 </head>
-<body class="bg-surface font-body-md text-on-surface overflow-x-hidden">
-<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant/10 h-20">
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex justify-between items-center h-full">
-<a href="/" class="pandatechie-logo font-headline-md text-headline-md font-bold text-primary select-none">pandatechie <span class="font-label-sm text-label-sm text-on-surface-variant font-normal align-middle">aka Raghav</span></a>
-<div class="hidden md:flex items-center gap-8">
-<a href="/" class="font-body-md text-body-md text-secondary font-bold border-b-2 border-secondary pb-1">Home</a>
-<a href="/archive/" class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors">Log</a>
-<a href="/about/" class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors">About</a>
-</div>
-<a href="/#contact-footer" class="hidden md:flex items-center gap-2 px-6 py-2 bg-primary text-on-primary font-label-md text-label-md hover:bg-secondary transition-all">Contact Me</a>
-</div>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+<div class="wrap">
+<a href="/" class="logo">pandatechie <small>aka Raghav</small></a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+<nav class="nav-links" id="nav-links" aria-label="Main">
+<a href="/" aria-current="page">Home</a>
+<a href="/archive/">Log</a>
+<a href="/about/">About</a>
+<a class="btn" href="https://calendly.com/summon_panda" target="_blank" rel="noopener">Book a call</a>
 </nav>
-<main class="pt-20 bg-background">
+</div>
+</header>
+<main id="main">
 
-<!-- Hero -->
-<section class="relative min-h-[92vh] flex items-center overflow-hidden reveal-item">
-<div class="absolute inset-0 pointer-events-none">
-<div class="absolute top-[-10%] left-[-10%] w-[600px] h-[600px] bg-secondary/10 rounded-full blur-[140px]"></div>
-<div class="absolute bottom-[-15%] right-[10%] w-[500px] h-[500px] bg-secondary/5 rounded-full blur-[160px]"></div>
+<section class="hero">
+<div class="wrap">
+<div data-enter>
+<span class="tag"><b>[</b> human: deprecated <b>]</b></span>
+<h1 class="h1"><span class="strike">Humans</span> are the bottleneck.<br><span class="dim">I automate around them.</span></h1>
+<p class="lede">I'm Raghav. I lead digital transformation and sales force effectiveness in pharma, after stints in telecom and auto. Every process I touch ends up with fewer people in it. This site is the post-mortem.</p>
+<div class="actions">
+<a class="btn" href="/archive/">Read the log</a>
+<a class="link" href="https://calendly.com/summon_panda" target="_blank" rel="noopener">Book a call <span>→</span></a>
 </div>
+</div>
+<div class="portrait"><img src="/assets/raghav-hero.jpg" alt="Raghav" width="800" height="1000"></div>
+</div>
+</section>
 
-<!-- Photo bleeding off the right edge, fading into the dark background -->
-<div class="hidden lg:block absolute top-0 right-0 h-full w-[42%]">
-<img src="/assets/raghav-hero.jpg" alt="Raghav" class="w-full h-full object-cover object-top opacity-90">
-<div class="absolute inset-0 bg-gradient-to-r from-background via-background/40 to-transparent"></div>
-<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/60"></div>
+<section class="section">
+<div class="wrap">
+<div class="section-head"><div><span class="tag">[ track record ]</span><h2 class="h2">The numbers, for the record</h2></div></div>
+<div class="ledger">
+<div><div class="fig" data-val="303">303</div><p>posts written since 2020</p></div>
+<div><div class="fig" data-val="50+">50+</div><p>cohorts of humans facilitated</p></div>
+<div><div class="fig" data-val="9.2">9.2</div><p>average rating, from humans</p></div>
+<div><div class="fig" data-val="3">3</div><p>industries with the same bottleneck</p></div>
 </div>
+</div>
+</section>
 
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop relative z-10 w-full">
-<div class="max-w-3xl">
-<div class="flex items-center gap-3 mb-8">
-<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
-<span class="font-label-sm text-label-sm text-secondary uppercase tracking-[0.2em]">Writer &amp; Facilitator</span>
+<section class="section">
+<div class="wrap">
+<div class="section-head"><div><span class="tag">[ what i do ]</span><h2 class="h2">What I do</h2></div></div>
+<ul class="rows">
+<li><span></span><h3 class="h3">Process and digital work</h3><p>Closing the gap between how work is supposed to happen and how it actually does. Usually the gap is a person.</p></li>
+<li><span></span><h3 class="h3">Facilitation</h3><p>Cohorts and workshops, 50+ so far, rated 9.2. Yes, I teach humans. Someone has to explain how to hand the work over.</p></li>
+<li><span></span><h3 class="h3">Writing</h3><p>Notes on technology, process and whatever is breaking somewhere interesting.</p></li>
+<li><span></span><h3 class="h3">Cross-industry view</h3><p>Telecom, auto, pharma. The same operating problem in different clothes. The clothes had people in them.</p></li>
+</ul>
 </div>
+</section>
 
-<!-- Mobile/tablet photo — the desktop bleed treatment above is hidden below lg,
-     so this is its own framed version instead of just disappearing on phones -->
-<div class="lg:hidden w-full max-w-[280px] aspect-[4/5] rounded-xl overflow-hidden mb-8 ghost-border">
-<img src="/assets/raghav-hero.jpg" alt="Raghav" class="w-full h-full object-cover">
+<section class="section">
+<div class="wrap">
+<div class="section-head"><div><span class="tag">[ one workflow ]</span><h2 class="h2">The weekly report, before and after</h2></div></div>
+<div class="flow">
+<div class="before">
+<span class="tag">[ before: 4 people ]</span>
+<ol>
+<li><span class="n">01</span><span class="t">A rep types the numbers in by hand</span></li>
+<li><span class="n">02</span><span class="t">A manager checks them over email</span></li>
+<li><span class="n">03</span><span class="t">An analyst reconciles two sheets</span></li>
+<li><span class="n">04</span><span class="t">Someone chases the late ones</span></li>
+<li><span class="n">05</span><span class="t">Leadership sees it on Friday</span></li>
+</ol>
 </div>
-
-<h1 class="font-display-lg text-[42px] md:text-display-lg mb-8 leading-[1.02] tracking-tighter text-on-surface">I build systems for enterprises and write about what breaks them.</h1>
-<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mb-12">
-  Raghav — cross-industry tinkerer across telecom, auto, and pharma, currently heading digital and innovation. Most of what ends up here comes from projects I've run and things I've noticed along the way.
-</p>
-<div class="flex flex-col sm:flex-row gap-4">
-<a href="/archive/" class="magnetic px-8 py-4 bg-primary text-on-primary font-label-md text-label-md hover:bg-secondary hover:text-white transition-all flex items-center justify-center gap-2 group">Read the writing <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span></a>
-<a href="#work" class="px-8 py-4 border border-outline-variant text-on-surface font-label-md text-label-md hover:border-secondary hover:text-secondary transition-all flex items-center justify-center gap-2">
-  What I do
-</a>
-</div>
-</div>
-
-<!-- Stat strip -->
-<div class="flex flex-wrap gap-x-12 gap-y-6 mt-20 pt-10 border-t border-outline-variant/60 max-w-2xl">
-<div>
-<div class="font-headline-md text-[32px] font-bold text-secondary" data-count="303" data-suffix="+">0</div>
-<div class="font-label-sm text-label-sm text-on-surface-variant mt-1">ARCHIVE POSTS</div>
-</div>
-<div>
-<div class="font-headline-md text-[32px] font-bold text-secondary" data-count="50" data-suffix="+">0</div>
-<div class="font-label-sm text-label-sm text-on-surface-variant mt-1">COHORTS FACILITATED</div>
-</div>
-<div>
-<div class="font-headline-md text-[32px] font-bold text-secondary" data-count="3">0</div>
-<div class="font-label-sm text-label-sm text-on-surface-variant mt-1">INDUSTRIES</div>
+<div class="after">
+<span class="tag"><b>[</b> after: 0 people <b>]</b></span>
+<ol>
+<li><span class="n">01</span><span class="t">Data lands from the field system</span></li>
+<li><span class="n">02</span><span class="t">Checks run on their own</span></li>
+<li><span class="n">03</span><span class="t">Reconciliation is a query</span></li>
+<li><span class="n">04</span><span class="t">Nobody chases anybody</span></li>
+<li><span class="n">05</span><span class="t">The report is ready before anyone logs in</span></li>
+</ol>
 </div>
 </div>
 </div>
 </section>
 
-<!-- What I Do — numbered editorial index -->
-<section id="work" class="py-28 reveal-item border-t border-outline-variant/60">
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-<div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-4">
-<div>
-<h2 class="font-label-sm text-label-sm text-secondary uppercase tracking-[0.2em] mb-4">What I do</h2>
-<h3 class="font-headline-lg text-headline-lg leading-tight max-w-xl">Four things, more or less.</h3>
-</div>
-</div>
-
-<div>
-<a href="#" class="index-row group grid grid-cols-[60px_1fr_auto] md:grid-cols-[100px_1fr_auto] items-center gap-6 py-8">
-<span class="font-label-md text-label-md text-outline">01</span>
-<div>
-<h4 class="font-headline-md text-[22px] md:text-[26px] group-hover:text-secondary transition-colors">Process &amp; digital work</h4>
-<p class="font-body-md text-body-md text-on-surface-variant mt-2 max-w-xl">Helping organisations close the gap between how work is supposed to happen and how it actually does.</p>
-</div>
-<span class="material-symbols-outlined text-outline-variant group-hover:text-secondary group-hover:translate-x-1 transition-all hidden md:block">arrow_forward</span>
-</a>
-<a href="#" class="index-row group grid grid-cols-[60px_1fr_auto] md:grid-cols-[100px_1fr_auto] items-center gap-6 py-8">
-<span class="font-label-md text-label-md text-outline">02</span>
-<div>
-<h4 class="font-headline-md text-[22px] md:text-[26px] group-hover:text-secondary transition-colors">Facilitation</h4>
-<p class="font-body-md text-body-md text-on-surface-variant mt-2 max-w-xl">Running cohorts and workshops — 50+ so far, 9.2 average rating from the people in the room.</p>
-</div>
-<span class="material-symbols-outlined text-outline-variant group-hover:text-secondary group-hover:translate-x-1 transition-all hidden md:block">arrow_forward</span>
-</a>
-<a href="/archive/" class="index-row group grid grid-cols-[60px_1fr_auto] md:grid-cols-[100px_1fr_auto] items-center gap-6 py-8">
-<span class="font-label-md text-label-md text-outline">03</span>
-<div>
-<h4 class="font-headline-md text-[22px] md:text-[26px] group-hover:text-secondary transition-colors">Writing</h4>
-<p class="font-body-md text-body-md text-on-surface-variant mt-2 max-w-xl">Notes on technology, process, and whatever's currently breaking somewhere interesting.</p>
-</div>
-<span class="material-symbols-outlined text-outline-variant group-hover:text-secondary group-hover:translate-x-1 transition-all hidden md:block">arrow_forward</span>
-</a>
-<a href="/about/" class="index-row group grid grid-cols-[60px_1fr_auto] md:grid-cols-[100px_1fr_auto] items-center gap-6 py-8">
-<span class="font-label-md text-label-md text-outline">04</span>
-<div>
-<h4 class="font-headline-md text-[22px] md:text-[26px] group-hover:text-secondary transition-colors">Cross-industry perspective</h4>
-<p class="font-body-md text-body-md text-on-surface-variant mt-2 max-w-xl">Telecom, auto, and pharma — the same operating problems keep showing up in different clothes.</p>
-</div>
-<span class="material-symbols-outlined text-outline-variant group-hover:text-secondary group-hover:translate-x-1 transition-all hidden md:block">arrow_forward</span>
-</a>
-</div>
+<section class="section">
+<div class="wrap">
+<div class="section-head"><div><span class="tag">[ the route so far ]</span><h2 class="h2">Telecom, auto, pharma</h2></div><a class="link" href="/about/">Read the full story <span>→</span></a></div>
+<ul class="rows">
+<li><span></span><h3 class="h3">Vodafone</h3><p>Telecom. Cut my teeth on scale, across a distributed field organisation.</p></li>
+<li><span></span><h3 class="h3">CEAT Tyres</h3><p>Auto. Carried that discipline into channel and dealer performance systems.</p></li>
+<li><span></span><h3 class="h3">RPG Life Sciences</h3><p>Pharma, now. Heading digital, innovation and sales force effectiveness.</p></li>
+</ul>
 </div>
 </section>
 
-<!-- The route — horizontal numbered journey -->
-<section id="path" class="py-28 reveal-item border-t border-outline-variant/60 bg-surface-container-lowest">
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-<div class="mb-16 max-w-xl">
-<h2 class="font-label-sm text-label-sm text-secondary uppercase tracking-[0.2em] mb-4">The route so far</h2>
-<h3 class="font-headline-lg text-headline-lg leading-tight">Three industries, one throughline.</h3>
-<p class="font-body-md text-body-md text-on-surface-variant mt-4">Same problem wearing different clothes each time: how do you get a distributed team to work off one version of the truth.</p>
-</div>
+<section class="thesis">
+<div class="wrap"><p>Most of what breaks in a company isn't the technology. <em>It's what happens after it ships. Mostly, it's people.</em></p></div>
+</section>
 
-<div class="grid grid-cols-1 md:grid-cols-3 gap-10 relative">
-<div class="hidden md:block absolute top-6 left-0 right-0 h-px bg-outline-variant"></div>
-<div class="relative">
-<div class="w-12 h-12 rounded-full bg-background border border-outline-variant flex items-center justify-center font-label-md text-label-md text-secondary mb-6 relative z-10">01</div>
-<h4 class="font-headline-md text-[20px] mb-2">Vodafone</h4>
-<p class="font-label-sm text-label-sm text-outline uppercase tracking-wide mb-3">Telecom</p>
-<p class="font-body-md text-body-md text-on-surface-variant">Cut teeth on scale, across a distributed field organisation.</p>
-</div>
-<div class="relative">
-<div class="w-12 h-12 rounded-full bg-background border border-outline-variant flex items-center justify-center font-label-md text-label-md text-secondary mb-6 relative z-10">02</div>
-<h4 class="font-headline-md text-[20px] mb-2">CEAT Tyres</h4>
-<p class="font-label-sm text-label-sm text-outline uppercase tracking-wide mb-3">Auto</p>
-<p class="font-body-md text-body-md text-on-surface-variant">Carried that discipline into channel and dealer performance systems.</p>
-</div>
-<div class="relative">
-<div class="w-12 h-12 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label-md text-label-md mb-6 relative z-10">03</div>
-<h4 class="font-headline-md text-[20px] mb-2">RPG Life Sciences</h4>
-<p class="font-label-sm text-label-sm text-secondary uppercase tracking-wide mb-3">Pharma — now</p>
-<p class="font-body-md text-body-md text-on-surface-variant">Now in pharma, heading digital and innovation.</p>
-</div>
-</div>
-
-<a href="/about/" class="inline-flex items-center gap-2 mt-16 text-secondary font-label-md text-label-md hover:gap-3 transition-all">
-Read the full story <span class="material-symbols-outlined text-sm">trending_flat</span>
-</a>
+<section class="section">
+<div class="wrap">
+<div class="section-head"><div><span class="tag">[ the log ]</span><h2 class="h2">Writing, new and old</h2></div><a class="link" href="/archive/">Full log <span>→</span></a></div>
+<div class="cards"><a class="card" href="/archive/revisiting-delta-4-framework-why-india-can-never-adopt-public-blockchains/">
+<span class="tag"><b>[</b> cryptocurrency <b>]</b></span>
+<h3 class="h3">Revisiting Delta 4 framework: Why India Can never adopt public blockchains</h3>
+<p>The year was 2021 (Wait, we&#x27;re in 2024 already?). While the world was grappling with the biggest pandemic to have hit our planet ever, money printer going brrr.…</p>
+<div class="foot"><span class="tag">16 Jan 2024</span><span class="tag">Read →</span></div>
+</a><a class="card" href="/archive/the-real-joy-of-influencing/">
+<span class="tag"><b>[</b> uncategorized <b>]</b></span>
+<h3 class="h3">The Real Joy of Influencing</h3>
+<p>What month is it? Nope. It&#x27;s not just July. It is the month of appraisals for most Indian companies. Companies release the bonuses, handover increment letters t…</p>
+<div class="foot"><span class="tag">15 Jul 2021</span><span class="tag">Read →</span></div>
+</a><a class="card" href="/archive/how-to-save-time-like-a-ceo-unorthodox-ways-of-saving-time/">
+<span class="tag"><b>[</b> uncategorized <b>]</b></span>
+<h3 class="h3">How to Save Time Like a CEO: Unorthodox Ways of Saving Time</h3>
+<p>We have talked a lot about Mann(ey) Ki Baat (Money Matters) in the past. Today, I intend to talk about a resource, which is available for free to everyone. Howe…</p>
+<div class="foot"><span class="tag">6 May 2021</span><span class="tag">Read →</span></div>
+</a></div>
 </div>
 </section>
 
-<!-- Editorial statement break -->
-<section class="py-32 reveal-item border-t border-outline-variant/60">
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-<p class="font-headline-lg text-[28px] md:text-[42px] leading-[1.3] max-w-4xl text-on-surface">
-Most of what breaks in a company isn't the technology.<br class="hidden md:block">
-<span class="text-on-surface-variant">It's what happens after it ships.</span>
-</p>
+<section class="close" id="contact">
+<div class="wrap">
+<span class="tag">[ contact ]</span>
+<h2 class="h2" style="margin-top:16px">Want fewer people in your process?</h2>
+<p class="lede">Sales force strategy, a digital rollout, or a cohort that needs facilitating. Start a conversation.</p>
+<div class="actions"><a class="btn" href="https://calendly.com/summon_panda" target="_blank" rel="noopener">Book a call</a><a class="btn ghost" href="mailto:dudejaraghav@gmail.com">Email Raghav</a></div>
 </div>
 </section>
 
-<!-- The log -->
-<section id="log" class="py-28 reveal-item border-t border-outline-variant/60 bg-surface-container-lowest">
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-<div class="flex justify-between items-center mb-16">
-<div>
-<h2 class="font-label-sm text-label-sm text-secondary uppercase tracking-[0.2em] mb-4">The log</h2>
-<h3 class="font-headline-lg text-headline-lg">Writing, new and old.</h3>
-</div>
-<a href="/archive/" class="hidden sm:flex items-center gap-2 font-label-md text-label-md text-secondary hover:gap-3 transition-all">
-  Full archive <span class="material-symbols-outlined">arrow_forward</span>
-</a>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
-
-<a href="/archive/revisiting-delta-4-framework-why-india-can-never-adopt-public-blockchains/" class="group cursor-pointer block">
-<div class="relative aspect-video mb-6 overflow-hidden bg-surface-container rounded-lg border border-outline-variant/10">
-<img src="https://pandatechie.in/wp-content/uploads/2024/01/bitcoins-price-history-Final-2022-1ee18825fac544509c03fc3a2adfe4e9-1024x683.jpg" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover thumb-duotone">
-<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-primary/20 backdrop-blur-sm">
-<span class="px-6 py-2 bg-white text-primary font-label-md text-label-md">Read</span>
-</div>
-</div>
-<div class="font-label-sm text-label-sm text-secondary mb-2">2024-01-16</div>
-<h4 class="font-headline-md text-headline-md mb-2 group-hover:text-secondary transition-colors text-[20px]">Revisiting Delta 4 framework: Why India Can never adopt public blockchains</h4>
-<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">The year was 2021 (Wait, we're in 2024 already?).
-
-While the world was grappling with the biggest pandemic to have hit our planet ever, money printer going brrr…</p>
-</a>
-<a href="/archive/the-real-joy-of-influencing/" class="group cursor-pointer block">
-<div class="relative aspect-video mb-6 overflow-hidden bg-surface-container rounded-lg border border-outline-variant/10">
-<img src="https://practicebusiness.co.uk/wp-content/uploads/2020/03/iStock-1158202021-591x381.jpg" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover thumb-duotone">
-<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-primary/20 backdrop-blur-sm">
-<span class="px-6 py-2 bg-white text-primary font-label-md text-label-md">Read</span>
-</div>
-</div>
-<div class="font-label-sm text-label-sm text-secondary mb-2">2021-07-15</div>
-<h4 class="font-headline-md text-headline-md mb-2 group-hover:text-secondary transition-colors text-[20px]">The Real Joy of Influencing</h4>
-<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">What month is it? Nope. It's not just July. It is the month of appraisals for most Indian companies. Companies release the bonuses, handover increment letters t…</p>
-</a>
-<a href="/archive/how-to-save-time-like-a-ceo-unorthodox-ways-of-saving-time/" class="group cursor-pointer block">
-<div class="relative aspect-video mb-6 overflow-hidden bg-surface-container rounded-lg border border-outline-variant/10">
-<img src="https://i.kym-cdn.com/photos/images/newsfeed/001/075/794/3e1.png" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover thumb-duotone">
-<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-primary/20 backdrop-blur-sm">
-<span class="px-6 py-2 bg-white text-primary font-label-md text-label-md">Read</span>
-</div>
-</div>
-<div class="font-label-sm text-label-sm text-secondary mb-2">2021-05-06</div>
-<h4 class="font-headline-md text-headline-md mb-2 group-hover:text-secondary transition-colors text-[20px]">How to Save Time Like a CEO: Unorthodox Ways of Saving Time</h4>
-<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">We have talked a lot about Mann(ey) Ki Baat ([Money Matters](https://pandatechie.in/2021/04/01/how-to-save-money-without-feeling-the-crunch-zeffo-bravo/)) in th…</p>
-</a>
-</div>
-</div>
-</section>
-
-<!-- CTA finale -->
-<section class="py-28 bg-deep-obsidian text-on-primary reveal-item">
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center">
-<h2 class="font-headline-lg text-[32px] md:text-headline-lg mb-6">Let's build the digital future.</h2>
-<p class="font-body-lg text-body-lg text-on-primary/70 max-w-2xl mx-auto mb-12">Whether it's SFE strategy, a digital rollout, or facilitating the next cohort — let's start a conversation.</p>
-<div class="flex flex-col sm:flex-row justify-center gap-4">
-<a href="mailto:dudejaraghav@gmail.com" class="magnetic px-10 py-5 bg-on-primary text-primary font-label-md text-label-md hover:bg-black hover:text-white transition-all">GET IN TOUCH</a>
-<a href="https://calendly.com/summon_panda" target="_blank" class="px-10 py-5 border border-on-primary/30 text-on-primary font-label-md text-label-md hover:bg-on-primary/10 transition-all">
-  BOOK A CALL
-</a>
-</div>
-</div>
-</section>
 </main>
-
-<footer id="contact-footer" class="w-full py-12 bg-surface-container-lowest border-t border-outline-variant/10">
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-base">
-<div class="mb-8 md:mb-0 text-center md:text-left">
-<div class="font-headline-md text-headline-md font-bold text-primary mb-2">pandatechie</div>
-<p class="font-label-sm text-label-sm text-on-surface-variant">© 2026</p>
+<footer class="foot-site" id="contact-footer">
+<div class="wrap">
+<div>
+<div class="h3">pandatechie</div>
+<p class="tag note">© 2026 Raghav. The misanthropy is a bit. The automation is not.</p>
 </div>
-<div class="flex flex-wrap justify-center gap-3">
-<a href="https://github.com/pandatechie" target="_blank" aria-label="GitHub" title="GitHub" class="w-10 h-10 rounded-full border border-outline-variant/20 flex items-center justify-center hover:border-electric-azure hover:text-electric-azure text-on-surface-variant transition-colors"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.08.78 2.17 0 1.57-.01 2.83-.01 3.22 0 .3.2.66.79.55A10.97 10.97 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg></a>
-<a href="https://linkedin.com/in/rgvd" target="_blank" aria-label="LinkedIn" title="LinkedIn" class="w-10 h-10 rounded-full border border-outline-variant/20 flex items-center justify-center hover:border-electric-azure hover:text-electric-azure text-on-surface-variant transition-colors"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.15 1.45-2.15 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
-<a href="https://instagram.com/pandatechie_" target="_blank" aria-label="Instagram" title="Instagram" class="w-10 h-10 rounded-full border border-outline-variant/20 flex items-center justify-center hover:border-electric-azure hover:text-electric-azure text-on-surface-variant transition-colors"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1"/></svg></a>
-<a href="https://twitter.com/pandatechie_" target="_blank" aria-label="X (Twitter)" title="X (Twitter)" class="w-10 h-10 rounded-full border border-outline-variant/20 flex items-center justify-center hover:border-electric-azure hover:text-electric-azure text-on-surface-variant transition-colors"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M18.3 3H21l-6.6 7.55L22 21h-6.14l-4.8-6.28L5.5 21H2.8l7.03-8.03L2 3h6.28l4.34 5.74L18.3 3Zm-1.08 16.17h1.5L7.86 4.72H6.25l11 14.45Z"/></svg></a>
-<a href="https://calendly.com/summon_panda" target="_blank" aria-label="Calendly" title="Calendly" class="w-10 h-10 rounded-full border border-outline-variant/20 flex items-center justify-center hover:border-electric-azure hover:text-electric-azure text-on-surface-variant transition-colors"><span class="material-symbols-outlined text-[18px]">calendar_month</span></a>
-<a href="mailto:dudejaraghav@gmail.com" aria-label="Email" title="Email" class="w-10 h-10 rounded-full border border-outline-variant/20 flex items-center justify-center hover:border-electric-azure hover:text-electric-azure text-on-surface-variant transition-colors"><span class="material-symbols-outlined text-[18px]">mail</span></a>
-</div>
+<nav class="links" aria-label="Elsewhere"><a href="https://github.com/pandatechie" target="_blank" rel="noopener">GitHub</a><a href="https://linkedin.com/in/rgvd" target="_blank" rel="noopener">LinkedIn</a><a href="https://instagram.com/pandatechie_" target="_blank" rel="noopener">Instagram</a><a href="https://twitter.com/pandatechie_" target="_blank" rel="noopener">X</a><a href="https://calendly.com/summon_panda" target="_blank" rel="noopener">Calendly</a><a href="mailto:dudejaraghav@gmail.com" target="_blank" rel="noopener">Email</a></nav>
 </div>
 </footer>
-<script>// Reveal on scroll — see site.css .reveal / .reveal.active
-(function(){
-  var observerOptions = { threshold: 0.12 };
-  var observer = new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-      if (entry.isIntersecting) {
-        entry.target.classList.add('active');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, observerOptions);
-
-  document.querySelectorAll('section, .bento-item, .reveal-item').forEach(function(el){
-    el.classList.add('reveal');
-    observer.observe(el);
-  });
-
-  // Sticky navbar subtle shrink
-  var nav = document.querySelector('nav');
-  if (nav) {
-    window.addEventListener('scroll', function(){
-      if (window.scrollY > 50) {
-        nav.classList.add('h-16', 'shadow-sm');
-        nav.classList.remove('h-20');
-      } else {
-        nav.classList.add('h-20');
-        nav.classList.remove('h-16', 'shadow-sm');
-      }
-    });
-  }
-
-  // Smooth scroll for in-page anchors
-  document.querySelectorAll('a[href^="#"]').forEach(function(anchor){
-    anchor.addEventListener('click', function(e){
-      var target = document.querySelector(this.getAttribute('href'));
-      if (target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth' });
-      }
-    });
-  });
-
-  // Card hover micro-interaction
-  document.querySelectorAll('.card-hover').forEach(function(card){
-    card.addEventListener('mouseenter', function(){ card.style.borderColor = 'rgba(255, 106, 61, 0.5)'; });
-    card.addEventListener('mouseleave', function(){ card.style.borderColor = ''; });
-  });
-
-  // Count-up on stat numbers — was in the original mockup, dropped during the
-  // Stitch port, restored here. Add data-count="N" (optionally data-suffix="+")
-  // to any element to make it count up when it scrolls into view.
-  var counters = document.querySelectorAll('[data-count]');
-  if (counters.length) {
-    var counterIO = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if (entry.isIntersecting) {
-          var el = entry.target;
-          var target = parseInt(el.dataset.count, 10);
-          var suffix = el.dataset.suffix || '';
-          var duration = 1000;
-          var start = performance.now();
-          function tick(now){
-            var progress = Math.min((now - start) / duration, 1);
-            var eased = 1 - Math.pow(1 - progress, 3);
-            el.textContent = Math.round(eased * target) + suffix;
-            if (progress < 1) requestAnimationFrame(tick);
-          }
-          requestAnimationFrame(tick);
-          counterIO.unobserve(el);
-        }
-      });
-    }, { threshold: 0.4 });
-    counters.forEach(function(el){ counterIO.observe(el); });
-  }
-
-  // Magnetic pull on primary buttons — cursor nudges the button toward itself
-  // within a small radius. Skipped entirely on touch devices.
-  if (window.matchMedia('(pointer: fine)').matches) {
-    document.querySelectorAll('.magnetic').forEach(function(btn){
-      btn.addEventListener('mousemove', function(e){
-        var rect = btn.getBoundingClientRect();
-        var x = e.clientX - rect.left - rect.width / 2;
-        var y = e.clientY - rect.top - rect.height / 2;
-        btn.style.transform = 'translate(' + (x * 0.25) + 'px, ' + (y * 0.35) + 'px)';
-      });
-      btn.addEventListener('mouseleave', function(){
-        btn.style.transform = '';
-      });
-    });
-  }
-
-  // Panda easter egg — click the wordmark 5 times, bamboo leaves fall.
-  // Purely decorative, self-contained, doesn't touch layout.
-  var logo = document.querySelector('.pandatechie-logo');
-  if (logo) {
-    var clicks = 0, clickTimer;
-    logo.addEventListener('click', function(e){
-      clicks++;
-      clearTimeout(clickTimer);
-      clickTimer = setTimeout(function(){ clicks = 0; }, 1200);
-      if (clicks >= 5) {
-        clicks = 0;
-        e.preventDefault();
-        spawnPandaBurst();
-      }
-    });
-  }
-
-  function spawnPandaBurst(){
-    var emojis = ['🐼', '🎋', '🐾'];
-    for (var i = 0; i < 24; i++) {
-      var span = document.createElement('span');
-      span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-      span.style.cssText = [
-        'position:fixed', 'top:-40px', 'left:' + (Math.random() * 100) + 'vw',
-        'font-size:' + (18 + Math.random() * 20) + 'px',
-        'z-index:9999', 'pointer-events:none',
-        'transition:transform 2.4s cubic-bezier(.3,.8,.4,1), opacity 2.4s ease'
-      ].join(';');
-      document.body.appendChild(span);
-      requestAnimationFrame(function(el){
-        return function(){
-          el.style.transform = 'translateY(' + (window.innerHeight + 80) + 'px) rotate(' + (Math.random() * 360) + 'deg)';
-          el.style.opacity = '0';
-        };
-      }(span));
-      setTimeout(function(el){ return function(){ el.remove(); }; }(span), 2600);
-    }
-  }
-})();
-</script>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>

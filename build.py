@@ -1,50 +1,52 @@
-import os, json, re, glob, math, shutil
-import markdown as md_lib
+"""pandatechie static site generator — v2 design.
+
+Run:  python3 build.py        (needs: pip install markdown)
+Reads posts from content-source/archive/*.md, writes the site to site-build/.
+All templates live in this file; styles in assets/site.css, behaviour in assets/site.js.
+"""
+import os, json, re, glob, math, shutil, html as html_lib
 from datetime import datetime
+import markdown as md_lib
 
-SITE_DIR = '/home/claude/site'
-CONTENT_ARCHIVE = os.path.join(SITE_DIR, 'content/archive')
-OUT = os.path.join(SITE_DIR, 'dist')
+ROOT = os.path.dirname(os.path.abspath(__file__))
+CONTENT = os.path.join(ROOT, 'content-source/archive')
+OUT = os.path.join(ROOT, 'site-build')
+ASSETS = os.path.join(ROOT, 'assets')
 POSTS_PER_PAGE = 12
+CALENDLY = 'https://calendly.com/summon_panda'
+EMAIL = 'mailto:dudejaraghav@gmail.com'
 
-os.makedirs(OUT, exist_ok=True)
-os.makedirs(os.path.join(OUT, 'archive'), exist_ok=True)
-
-TAILWIND_CONFIG = open(os.path.join(SITE_DIR, 'assets/tailwind-config.js'), encoding='utf-8').read()
-SITE_CSS = open(os.path.join(SITE_DIR, 'assets/site.css'), encoding='utf-8').read()
-SITE_JS = open(os.path.join(SITE_DIR, 'assets/site.js'), encoding='utf-8').read()
-
-# Ordered list of categories shown on the archive hub. "placeholder" categories
-# have no posts yet but still get a card, marked "Coming soon" — add posts to
-# them the normal way (matching `categories` in a post's frontmatter) and they
-# stop being placeholders automatically.
 CATEGORY_META = [
-    ("cryptocurrency", "Cryptocurrency", "Bitcoin, blockchain, and the wider crypto ecosystem — the site's original beat.", False),
-    ("technology-trends", "Technology Trends", "Consumer tech, apps, and everyday digital life.", False),
-    ("ai", "AI", "Applied AI in the enterprise — practical notes, not hype.", True),
-    ("change-management", "Change Management", "How organisations actually adopt new systems and processes.", True),
+    ("cryptocurrency", "Cryptocurrency", "Bitcoin, blockchain and the wider crypto ecosystem. The site's original beat.", False),
+    ("technology-trends", "Technology trends", "Consumer tech, apps and everyday digital life.", False),
+    ("ai", "AI", "Applied AI in the enterprise. Practical notes, not hype.", True),
+    ("change-management", "Change management", "How organisations actually adopt new systems and processes.", True),
     ("uncategorized", "Uncategorized", "Early posts and one-offs that don't fit elsewhere.", False),
 ]
 
+def esc(s): return html_lib.escape(s or '', quote=True)
+
 def slugify_category(name):
-    s = re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
-    return s
+    return re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
 
 def category_of(p):
     cats = p.get('categories') or []
     return cats[0] if cats else 'Uncategorized'
 
+def fmt_date(d):
+    try:
+        return datetime.strptime(d, '%Y-%m-%d').strftime('%-d %b %Y')
+    except Exception:
+        return d or ''
+
 def parse_frontmatter(text):
     parts = text.split('---', 2)
-    fm_raw = parts[1]
-    body = parts[2]
-    fm = {}
-    for line in fm_raw.strip().split('\n'):
+    fm, body = {}, parts[2]
+    for line in parts[1].strip().split('\n'):
         if ':' not in line:
             continue
         key, val = line.split(':', 1)
-        key = key.strip()
-        val = val.strip()
+        key, val = key.strip(), val.strip()
         if val.startswith('[') and val.endswith(']'):
             fm[key] = json.loads(val)
         elif val.startswith('"') and val.endswith('"'):
@@ -57,350 +59,336 @@ def parse_frontmatter(text):
 
 def load_posts():
     posts = []
-    for path in glob.glob(os.path.join(CONTENT_ARCHIVE, '*.md')):
+    for path in glob.glob(os.path.join(CONTENT, '*.md')):
         with open(path, encoding='utf-8') as f:
-            text = f.read()
-        fm, body = parse_frontmatter(text)
-        fm['body_md'] = body
+            fm, body = parse_frontmatter(f.read())
         fm['html'] = md_lib.markdown(body, extensions=['fenced_code', 'tables'])
-        excerpt_src = re.sub(r'[#*`>_]', '', body)
-        fm['excerpt'] = (excerpt_src.strip()[:160] + '…') if len(excerpt_src) > 160 else excerpt_src.strip()
+        txt = re.sub(r'!\[[^\]]*\]\([^)]*\)', '', body)
+        txt = re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', txt)
+        txt = re.sub(r'https?://\S+', '', txt)
+        src = re.sub(r'\s+', ' ', re.sub(r'[#*`>_\[\]]', '', txt)).strip()
+        fm['excerpt'] = (src[:160].rstrip() + '…') if len(src) > 160 else src
         posts.append(fm)
     posts.sort(key=lambda p: p.get('date', ''), reverse=True)
     return posts
 
-def page_shell(title, body, description="Raghav — writer and facilitator, cross-industry.", active="home"):
-    def nav_link(href, label, key):
-        if key == active:
-            return f'<a href="{href}" class="font-body-md text-body-md text-secondary font-bold border-b-2 border-secondary pb-1">{label}</a>'
-        return f'<a href="{href}" class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors">{label}</a>'
+# ---------------------------------------------------------------- shell
+SOCIALS = [
+    ('GitHub', 'https://github.com/pandatechie'),
+    ('LinkedIn', 'https://linkedin.com/in/rgvd'),
+    ('Instagram', 'https://instagram.com/pandatechie_'),
+    ('X', 'https://twitter.com/pandatechie_'),
+    ('Calendly', CALENDLY),
+    ('Email', EMAIL),
+]
 
+def page_shell(title, body, description="Raghav. Digital transformation, sales force effectiveness and writing. Humans are the bottleneck.", active="home", path="/"):
+    def link(href, label, key):
+        cur = ' aria-current="page"' if key == active else ''
+        return f'<a href="{href}"{cur}>{label}</a>'
+    socials = ''.join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in SOCIALS)
     return f"""<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{title}</title>
-<meta name="description" content="{description}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(description)}">
+<meta name="theme-color" content="#0a0d14">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(description)}">
+<meta property="og:type" content="website">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">try{{ {TAILWIND_CONFIG} }}catch(_e){{}}</script>
-<style>{SITE_CSS}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
 </head>
-<body class="bg-surface font-body-md text-on-surface overflow-x-hidden">
-<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant/10 h-20">
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex justify-between items-center h-full">
-<a href="/" class="pandatechie-logo font-headline-md text-headline-md font-bold text-primary select-none">pandatechie <span class="font-label-sm text-label-sm text-on-surface-variant font-normal align-middle">aka Raghav</span></a>
-<div class="hidden md:flex items-center gap-8">
-{nav_link('/', 'Home', 'home')}
-{nav_link('/archive/', 'Log', 'archive')}
-{nav_link('/about/', 'About', 'about')}
-</div>
-<a href="/#contact-footer" class="hidden md:flex items-center gap-2 px-6 py-2 bg-primary text-on-primary font-label-md text-label-md hover:bg-secondary transition-all">Contact Me</a>
-</div>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+<div class="wrap">
+<a href="/" class="logo">pandatechie <small>aka Raghav</small></a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+<nav class="nav-links" id="nav-links" aria-label="Main">
+{link('/', 'Home', 'home')}
+{link('/archive/', 'Log', 'archive')}
+{link('/about/', 'About', 'about')}
+<a class="btn" href="{CALENDLY}" target="_blank" rel="noopener">Book a call</a>
 </nav>
+</div>
+</header>
+<main id="main">
 {body}
-<footer id="contact-footer" class="w-full py-12 bg-surface-container-lowest border-t border-outline-variant/10">
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-base">
-<div class="mb-8 md:mb-0 text-center md:text-left">
-<div class="font-headline-md text-headline-md font-bold text-primary mb-2">pandatechie</div>
-<p class="font-label-sm text-label-sm text-on-surface-variant">© {datetime.now().year}</p>
+</main>
+<footer class="foot-site" id="contact-footer">
+<div class="wrap">
+<div>
+<div class="h3">pandatechie</div>
+<p class="tag note">© {datetime.now().year} Raghav. The misanthropy is a bit. The automation is not.</p>
 </div>
-<div class="flex flex-wrap justify-center gap-3">
-<a href="https://github.com/pandatechie" target="_blank" aria-label="GitHub" title="GitHub" class="w-10 h-10 rounded-full border border-outline-variant/20 flex items-center justify-center hover:border-electric-azure hover:text-electric-azure text-on-surface-variant transition-colors"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.08.78 2.17 0 1.57-.01 2.83-.01 3.22 0 .3.2.66.79.55A10.97 10.97 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg></a>
-<a href="https://linkedin.com/in/rgvd" target="_blank" aria-label="LinkedIn" title="LinkedIn" class="w-10 h-10 rounded-full border border-outline-variant/20 flex items-center justify-center hover:border-electric-azure hover:text-electric-azure text-on-surface-variant transition-colors"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.15 1.45-2.15 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
-<a href="https://instagram.com/pandatechie_" target="_blank" aria-label="Instagram" title="Instagram" class="w-10 h-10 rounded-full border border-outline-variant/20 flex items-center justify-center hover:border-electric-azure hover:text-electric-azure text-on-surface-variant transition-colors"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1"/></svg></a>
-<a href="https://twitter.com/pandatechie_" target="_blank" aria-label="X (Twitter)" title="X (Twitter)" class="w-10 h-10 rounded-full border border-outline-variant/20 flex items-center justify-center hover:border-electric-azure hover:text-electric-azure text-on-surface-variant transition-colors"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M18.3 3H21l-6.6 7.55L22 21h-6.14l-4.8-6.28L5.5 21H2.8l7.03-8.03L2 3h6.28l4.34 5.74L18.3 3Zm-1.08 16.17h1.5L7.86 4.72H6.25l11 14.45Z"/></svg></a>
-<a href="https://calendly.com/summon_panda" target="_blank" aria-label="Calendly" title="Calendly" class="w-10 h-10 rounded-full border border-outline-variant/20 flex items-center justify-center hover:border-electric-azure hover:text-electric-azure text-on-surface-variant transition-colors"><span class="material-symbols-outlined text-[18px]">calendar_month</span></a>
-<a href="mailto:dudejaraghav@gmail.com" aria-label="Email" title="Email" class="w-10 h-10 rounded-full border border-outline-variant/20 flex items-center justify-center hover:border-electric-azure hover:text-electric-azure text-on-surface-variant transition-colors"><span class="material-symbols-outlined text-[18px]">mail</span></a>
-</div>
+<nav class="links" aria-label="Elsewhere">{socials}</nav>
 </div>
 </footer>
-<script>{SITE_JS}</script>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>"""
 
-def _post_card(p):
-    legacy = p.get('archive')
+def write(rel, html):
+    p = os.path.join(OUT, rel)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, 'w', encoding='utf-8') as f:
+        f.write(html)
+
+# ---------------------------------------------------------------- bits
+def post_card(p):
     cat = category_of(p)
-    badge_color = "bg-secondary/10 text-secondary" if not legacy else "bg-vibrant-magenta/10 text-vibrant-magenta"
-    return f"""
-<article class="group ghost-border rounded-lg p-6 card-hover transition-all duration-300 bg-surface-container-lowest flex flex-col">
-<span class="font-label-sm text-label-sm {badge_color} px-3 py-1 rounded self-start mb-4">{cat.upper()}</span>
-<h3 class="font-headline-md text-[19px] mb-3 leading-snug group-hover:text-electric-azure transition-colors"><a href="/archive/{p['slug']}/">{p['title']}</a></h3>
-<p class="font-body-md text-body-md text-on-surface-variant line-clamp-3 mb-4 flex-1">{p.get('excerpt','')}</p>
-<div class="flex justify-between items-center mt-auto pt-4 border-t border-outline-variant/10">
-<span class="font-label-sm text-label-sm text-outline-variant">{p.get('date','')}</span>
-<a href="/archive/{p['slug']}/" class="material-symbols-outlined text-outline-variant group-hover:text-electric-azure transition-colors">open_in_new</a>
-</div>
-</article>"""
+    return f"""<a class="card" href="/archive/{p['slug']}/">
+<span class="tag"><b>[</b> {esc(cat.lower())} <b>]</b></span>
+<h3 class="h3">{esc(p['title'])}</h3>
+<p>{esc(p.get('excerpt',''))}</p>
+<div class="foot"><span class="tag">{fmt_date(p.get('date',''))}</span><span class="tag">Read →</span></div>
+</a>"""
 
-def _pagination(page_num, pages, base_path):
+def pagination(page_num, pages, base):
     if pages <= 1:
-        return ""
-    prev_html = ""
+        return ''
+    prev = nxt = ''
     if page_num > 1:
-        href = base_path if page_num == 2 else f'{base_path}page/{page_num-1}/'
-        prev_html = f'<a href="{href}" class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-gray transition-colors"><span class="material-symbols-outlined">chevron_left</span></a>'
-    next_html = ""
+        href = base if page_num == 2 else f'{base}page/{page_num-1}/'
+        prev = f'<a href="{href}">← Newer</a>'
     if page_num < pages:
-        next_html = f'<a href="{base_path}page/{page_num+1}/" class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-gray transition-colors"><span class="material-symbols-outlined">chevron_right</span></a>'
-    return f"""
-<div class="mt-20 flex justify-center items-center gap-4">
-{prev_html}
-<span class="font-label-md text-label-md px-4">Page {page_num} of {pages}</span>
-{next_html}
-</div>"""
+        nxt = f'<a href="{base}page/{page_num+1}/">Older →</a>'
+    return f'<nav class="pager" aria-label="Pages">{prev}<span class="tag">Page {page_num} of {pages}</span>{nxt}</nav>'
 
+def page_head(tag, title, lede=''):
+    l = f'<p class="lede">{lede}</p>' if lede else ''
+    return f'<section class="page-head"><div class="wrap"><span class="tag">{tag}</span><h1 class="h1">{title}</h1>{l}</div></section>'
+
+# ---------------------------------------------------------------- pages
 def render_archive_hub(posts):
     groups = {}
     for p in posts:
-        cat_name = category_of(p)
-        slug = slugify_category(cat_name)
-        groups.setdefault(slug, {"name": cat_name, "posts": []})["posts"].append(p)
-
-    cards = ""
-    for slug, display_name, description, is_placeholder in CATEGORY_META:
-        group = groups.get(slug)
-        count = len(group["posts"]) if group else 0
-        if count == 0:
-            cards += f"""
-<div class="ghost-border rounded-lg p-8 bg-surface-container-lowest flex flex-col opacity-70">
-<span class="font-label-sm text-label-sm bg-outline-variant/20 text-on-surface-variant px-3 py-1 rounded self-start mb-4">COMING SOON</span>
-<h3 class="font-headline-md text-[22px] mb-3">{display_name}</h3>
-<p class="font-body-md text-body-md text-on-surface-variant flex-1">{description}</p>
-</div>"""
+        groups.setdefault(slugify_category(category_of(p)), []).append(p)
+    cards = ''
+    for slug, name, desc, _ in CATEGORY_META:
+        n = len(groups.get(slug, []))
+        if n:
+            cards += f"""<a class="card" href="/archive/category/{slug}/">
+<span class="tag"><b>[</b> {n} post{'s' if n != 1 else ''} <b>]</b></span>
+<h2 class="h3">{name}</h2><p>{desc}</p>
+<div class="foot"><span class="tag">Open</span><span class="tag">→</span></div></a>"""
         else:
-            cards += f"""
-<a href="/archive/category/{slug}/" class="group ghost-border rounded-lg p-8 card-hover transition-all duration-300 bg-surface-container-lowest flex flex-col">
-<span class="font-label-sm text-label-sm bg-secondary/10 text-secondary px-3 py-1 rounded self-start mb-4">{count} POST{'S' if count != 1 else ''}</span>
-<h3 class="font-headline-md text-[22px] mb-3 group-hover:text-electric-azure transition-colors">{display_name}</h3>
-<p class="font-body-md text-body-md text-on-surface-variant flex-1">{description}</p>
-</a>"""
+            cards += f"""<div class="card soon">
+<span class="tag"><b>[</b> queued <b>]</b></span>
+<h2 class="h3">{name}</h2><p>{desc}</p>
+<div class="foot"><span class="tag">Coming soon</span><span></span></div></div>"""
+    body = page_head('[ the log ]', f'{len(posts)} posts, sorted by topic', '<a class="link" href="/archive/all/">Browse everything, newest first <span>→</span></a>')
+    body += f'<section class="listing"><div class="wrap"><div class="cards">{cards}</div></div></section>'
+    write('archive/index.html', page_shell('The log | Raghav', body, active='archive'))
 
-    body = f"""
-<main class="pt-20">
-<section class="py-16 reveal-item">
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-<div class="flex justify-between items-center mb-16">
-<div>
-<h2 class="font-label-sm text-label-sm text-secondary uppercase tracking-widest mb-4">The full log</h2>
-<h1 class="font-headline-lg text-headline-lg">{len(posts)} posts, sorted by topic</h1>
-</div>
-<a href="/archive/all/" class="hidden sm:flex items-center gap-2 font-label-md text-label-md text-secondary hover:text-vibrant-magenta transition-colors">Browse all chronologically <span class="material-symbols-outlined">arrow_forward</span></a>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">{cards}
-</div>
-</div>
-</section>
-</main>"""
-    html = page_shell("The Log | Raghav", body, active="archive")
-    out_path = os.path.join(OUT, 'archive', 'index.html')
-    os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    with open(out_path, 'w', encoding='utf-8') as f:
-        f.write(html)
+def render_listing(posts, base, rel_base, heading_tag, heading, title, back=True):
+    pages = max(1, math.ceil(len(posts) / POSTS_PER_PAGE))
+    for n in range(1, pages + 1):
+        chunk = posts[(n-1)*POSTS_PER_PAGE:n*POSTS_PER_PAGE]
+        cards = ''.join(post_card(p) for p in chunk)
+        body = page_head(heading_tag, heading)
+        body += f'<section class="listing"><div class="wrap"><a class="back" href="/archive/">← All categories</a><div class="cards">{cards}</div>{pagination(n, pages, base)}</div></section>'
+        rel = f'{rel_base}/index.html' if n == 1 else f'{rel_base}/page/{n}/index.html'
+        write(rel, page_shell(title if n == 1 else f'{title} (page {n})', body, active='archive'))
 
 def render_category_listings(posts):
     groups = {}
     for p in posts:
-        cat_name = category_of(p)
-        slug = slugify_category(cat_name)
-        groups.setdefault(slug, {"name": cat_name, "posts": []})["posts"].append(p)
-
-    for slug, group in groups.items():
-        cat_posts = group["posts"]
-        display_name = group["name"]
-        pages = math.ceil(len(cat_posts) / POSTS_PER_PAGE)
-        base_path = f'/archive/category/{slug}/'
-        for page_num in range(1, pages + 1):
-            chunk = cat_posts[(page_num-1)*POSTS_PER_PAGE : page_num*POSTS_PER_PAGE]
-            cards = "".join(_post_card(p) for p in chunk)
-            body = f"""
-<main class="pt-20">
-<section class="py-16 reveal-item">
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-<a href="/archive/" class="font-label-sm text-label-sm text-secondary flex items-center gap-2 mb-8">← All categories</a>
-<div class="flex justify-between items-center mb-16">
-<div>
-<h2 class="font-label-sm text-label-sm text-secondary uppercase tracking-widest mb-4">Category</h2>
-<h1 class="font-headline-lg text-headline-lg">{display_name}</h1>
-</div>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">{cards}
-</div>
-{_pagination(page_num, pages, base_path)}
-</div>
-</section>
-</main>"""
-            html = page_shell(f"{display_name} — The Log | Raghav", body, active="archive")
-            if page_num == 1:
-                out_path = os.path.join(OUT, 'archive', 'category', slug, 'index.html')
-            else:
-                out_path = os.path.join(OUT, 'archive', 'category', slug, 'page', str(page_num), 'index.html')
-            os.makedirs(os.path.dirname(out_path), exist_ok=True)
-            with open(out_path, 'w', encoding='utf-8') as f:
-                f.write(html)
+        s = slugify_category(category_of(p))
+        groups.setdefault(s, {'name': category_of(p), 'posts': []})['posts'].append(p)
+    for slug, g in groups.items():
+        render_listing(g['posts'], f'/archive/category/{slug}/', f'archive/category/{slug}',
+                       '[ category ]', esc(g['name']), f"{g['name']} | The log | Raghav")
 
 def render_archive_all(posts):
-    pages = math.ceil(len(posts) / POSTS_PER_PAGE)
-    base_path = '/archive/all/'
-    for page_num in range(1, pages + 1):
-        chunk = posts[(page_num-1)*POSTS_PER_PAGE : page_num*POSTS_PER_PAGE]
-        cards = "".join(_post_card(p) for p in chunk)
-        body = f"""
-<main class="pt-20">
-<section class="py-16 reveal-item">
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-<a href="/archive/" class="font-label-sm text-label-sm text-secondary flex items-center gap-2 mb-8">← All categories</a>
-<div class="flex justify-between items-center mb-16">
-<div>
-<h2 class="font-label-sm text-label-sm text-secondary uppercase tracking-widest mb-4">Everything, chronologically</h2>
-<h1 class="font-headline-lg text-headline-lg">{len(posts)} posts, 2020 to now</h1>
-</div>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">{cards}
-</div>
-{_pagination(page_num, pages, base_path)}
-</div>
-</section>
-</main>"""
-        html = page_shell(f"All posts — Page {page_num} | Raghav", body, active="archive")
-        if page_num == 1:
-            out_path = os.path.join(OUT, 'archive', 'all', 'index.html')
-        else:
-            out_path = os.path.join(OUT, 'archive', 'all', 'page', str(page_num), 'index.html')
-        os.makedirs(os.path.dirname(out_path), exist_ok=True)
-        with open(out_path, 'w', encoding='utf-8') as f:
-            f.write(html)
+    render_listing(posts, '/archive/all/', 'archive/all', '[ everything, newest first ]', f'{len(posts)} posts, 2020 to now', 'All posts | Raghav')
 
 def render_post(p):
-    cats = ' '.join(f'<span class="font-label-sm text-label-sm bg-secondary/10 text-secondary px-3 py-1 rounded">{c.upper()}</span>' for c in p.get('categories', []))
-    legacy_banner = ""
+    cats = ' '.join(f'<span class="tag"><b>[</b> {esc(c.lower())} <b>]</b></span>' for c in p.get('categories', []))
+    legacy = ''
     if p.get('archive'):
-        legacy_banner = f"""<div class="mt-8 ghost-border rounded-lg p-4 flex items-center gap-3 bg-vibrant-magenta/5">
-<span class="w-1.5 h-1.5 rounded-full bg-vibrant-magenta flex-shrink-0"></span>
-<p class="font-label-sm text-label-sm text-on-surface-variant">Originally published {p.get('date','')} on the site's earlier chapter as a crypto/Web3 blog. Kept as-is for the record.</p>
-</div>"""
-    cover = f'<img src="{p["cover_image"]}" alt="" class="w-full rounded-xl ghost-border mt-10" loading="lazy">' if p.get('cover_image') else ''
-    body = f"""
-<main class="pt-20">
-<article class="py-16 reveal-item">
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop max-w-3xl">
-<a href="/archive/" class="font-label-sm text-label-sm text-secondary flex items-center gap-2">← Back to the log</a>
-<div class="flex flex-wrap gap-2 mt-8">{cats}</div>
-<h1 class="font-headline-lg text-[32px] md:text-headline-lg mt-6 leading-tight">{p['title']}</h1>
-<div class="font-label-sm text-label-sm text-outline-variant mt-4">{p.get('date','')}</div>
-{legacy_banner}
-{cover}
-<div class="prose-post font-body-lg text-body-lg text-on-surface leading-relaxed mt-10">
-{p['html']}
+        legacy = f'<div class="legacy">Published {fmt_date(p.get("date",""))} in the site\'s earlier chapter as a crypto and Web3 blog. Kept as written, for the record.</div>'
+    cover = f'<img class="cover" src="{esc(p["cover_image"])}" alt="" loading="lazy" onerror="this.remove()">' if p.get('cover_image') else ''
+    body = f"""<article class="post"><div class="wrap"><div class="col">
+<a class="back" href="/archive/">← Back to the log</a>
+<div class="meta">{cats}<span class="tag">{fmt_date(p.get('date',''))}</span></div>
+<h1>{esc(p['title'])}</h1>
+{legacy}{cover}
+<div class="prose">{p['html']}</div>
+</div></div></article>"""
+    write(f"archive/{p['slug']}/index.html", page_shell(f"{p['title']} | Raghav", body, description=p.get('excerpt', ''), active='archive'))
+
+HOME = """
+<section class="hero">
+<div class="wrap">
+<div data-enter>
+<span class="tag"><b>[</b> human: deprecated <b>]</b></span>
+<h1 class="h1"><span class="strike">Humans</span> are the bottleneck.<br><span class="dim">I automate around them.</span></h1>
+<p class="lede">I'm Raghav. I lead digital transformation and sales force effectiveness in pharma, after stints in telecom and auto. Every process I touch ends up with fewer people in it. This site is the post-mortem.</p>
+<div class="actions">
+<a class="btn" href="/archive/">Read the log</a>
+<a class="link" href="__CALENDLY__" target="_blank" rel="noopener">Book a call <span>→</span></a>
 </div>
 </div>
-</article>
-</main>
-<style>
-.prose-post h2{{font-family:'Hanken Grotesk',sans-serif; font-size:26px; font-weight:600; margin-top:40px; margin-bottom:14px; color:#F3F3F1;}}
-.prose-post h3{{font-family:'Hanken Grotesk',sans-serif; font-size:20px; font-weight:600; margin-top:28px; margin-bottom:10px; color:#F3F3F1;}}
-.prose-post p{{margin-top:14px;}}
-.prose-post ul, .prose-post ol{{margin-top:14px; padding-left:22px;}}
-.prose-post li{{margin-top:6px;}}
-.prose-post img{{margin-top:20px; border-radius:10px; border:1px solid rgba(255,255,255,0.1);}}
-.prose-post a{{color:#FF6A3D; text-decoration:underline; text-underline-offset:3px;}}
-.prose-post blockquote{{margin-top:18px; padding-left:18px; border-left:3px solid #FF6A3D; color:#9C9CA3; font-style:italic;}}
-.prose-post code{{background:rgba(255,106,61,0.12); padding:2px 6px; border-radius:4px; font-family:'JetBrains Mono',monospace; font-size:14px; color:#F3F3F1;}}
-</style>"""
-    html = page_shell(f"{p['title']} | Raghav", body, description=p.get('excerpt',''), active="archive")
-    out_dir = os.path.join(OUT, 'archive', p['slug'])
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, 'index.html'), 'w', encoding='utf-8') as f:
-        f.write(html)
-
-def render_homepage(posts):
-    with open(os.path.join(SITE_DIR, 'homepage_body_v2.html'), encoding='utf-8') as f:
-        tpl = f.read()
-
-    featured = [p for p in posts if p.get('featured')]
-    if featured:
-        log_preview = featured[:3]
-    else:
-        recent_new = [p for p in posts if not p.get('archive')][:1]
-        recent_legacy = [p for p in posts if p.get('archive')][:2]
-        log_preview = (recent_new + recent_legacy)[:3]
-
-    cards = ""
-    for p in log_preview:
-        legacy = p.get('archive')
-        cat = (p.get('categories') or (['Archive'] if legacy else ['Field / SFE']))[0]
-        cover = p.get('cover_image')
-        if cover:
-            thumb_html = f'<img src="{cover}" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover thumb-duotone">'
-        else:
-            thumb_html = f'<div class="p-8 h-full flex flex-col justify-center"><div class="text-outline text-headline-md font-bold opacity-10">{cat.upper()}</div></div>'
-        cards += f"""
-<a href="/archive/{p['slug']}/" class="group cursor-pointer block">
-<div class="relative aspect-video mb-6 overflow-hidden bg-surface-container rounded-lg border border-outline-variant/10">
-{thumb_html}
-<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-primary/20 backdrop-blur-sm">
-<span class="px-6 py-2 bg-white text-primary font-label-md text-label-md">Read</span>
-</div>
-</div>
-<div class="font-label-sm text-label-sm text-secondary mb-2">{p.get('date','').upper()}</div>
-<h4 class="font-headline-md text-headline-md mb-2 group-hover:text-secondary transition-colors text-[20px]">{p['title']}</h4>
-<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">{p.get('excerpt','')}</p>
-</a>"""
-
-    total_archive = len([p for p in posts if p.get('archive')])
-    tpl = tpl.replace('{{LOG_CARDS}}', cards)
-    tpl = tpl.replace('{{ARCHIVE_COUNT}}', str(total_archive))
-
-    html = page_shell("Raghav — Writer & Facilitator", tpl, active="home")
-    with open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8') as f:
-        f.write(html)
-
-def render_about(posts):
-    total_archive = len([p for p in posts if p.get('archive')])
-    with open(os.path.join(SITE_DIR, 'about_body.html'), encoding='utf-8') as f:
-        tpl = f.read()
-    tpl = tpl.replace('{{ARCHIVE_COUNT}}', str(total_archive))
-    html = page_shell("About | Raghav", tpl, active="about")
-    out_dir = os.path.join(OUT, 'about')
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, 'index.html'), 'w', encoding='utf-8') as f:
-        f.write(html)
-
-def copy_static_assets():
-    # Copy image assets (photos etc.) into dist/assets — skip the CSS/JS/config
-    # source files, which are inlined into the page shell instead.
-    src_dir = os.path.join(SITE_DIR, 'assets')
-    dst_dir = os.path.join(OUT, 'assets')
-    os.makedirs(dst_dir, exist_ok=True)
-    skip = {'site.css', 'site.js', 'tailwind-config.js'}
-    for fname in os.listdir(src_dir):
-        if fname in skip:
-            continue
-        shutil.copy2(os.path.join(src_dir, fname), os.path.join(dst_dir, fname))
-
-def render_404():
-    body = """
-<main class="pt-20">
-<section class="min-h-[70vh] flex items-center reveal-item">
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center">
-<div class="text-[100px] mb-4">🐼</div>
-<h1 class="font-headline-lg text-headline-lg mb-4">This page wandered off into the bamboo.</h1>
-<p class="font-body-lg text-body-lg text-on-surface-variant max-w-md mx-auto mb-10">404 — nothing here. It might have moved, or it might just be a panda's idea of a joke.</p>
-<a href="/" class="magnetic inline-flex items-center gap-2 px-8 py-4 bg-primary text-on-primary font-label-md text-label-md hover:bg-secondary hover:text-white transition-all">Back to solid ground <span class="material-symbols-outlined">arrow_forward</span></a>
+<div class="portrait"><img src="/assets/raghav-hero.jpg" alt="Raghav" width="800" height="1000"></div>
 </div>
 </section>
-</main>"""
-    html = page_shell("Page not found | Raghav", body, active="")
-    with open(os.path.join(OUT, '404.html'), 'w', encoding='utf-8') as f:
-        f.write(html)
+
+<section class="section">
+<div class="wrap">
+<div class="section-head"><div><span class="tag">[ track record ]</span><h2 class="h2">The numbers, for the record</h2></div></div>
+<div class="ledger">
+<div><div class="fig" data-val="__ARCHIVE_COUNT__">__ARCHIVE_COUNT__</div><p>posts written since 2020</p></div>
+<div><div class="fig" data-val="50+">50+</div><p>cohorts of humans facilitated</p></div>
+<div><div class="fig" data-val="9.2">9.2</div><p>average rating, from humans</p></div>
+<div><div class="fig" data-val="3">3</div><p>industries with the same bottleneck</p></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="wrap">
+<div class="section-head"><div><span class="tag">[ what i do ]</span><h2 class="h2">What I do</h2></div></div>
+<ul class="rows">
+<li><span></span><h3 class="h3">Process and digital work</h3><p>Closing the gap between how work is supposed to happen and how it actually does. Usually the gap is a person.</p></li>
+<li><span></span><h3 class="h3">Facilitation</h3><p>Cohorts and workshops, 50+ so far, rated 9.2. Yes, I teach humans. Someone has to explain how to hand the work over.</p></li>
+<li><span></span><h3 class="h3">Writing</h3><p>Notes on technology, process and whatever is breaking somewhere interesting.</p></li>
+<li><span></span><h3 class="h3">Cross-industry view</h3><p>Telecom, auto, pharma. The same operating problem in different clothes. The clothes had people in them.</p></li>
+</ul>
+</div>
+</section>
+
+<section class="section">
+<div class="wrap">
+<div class="section-head"><div><span class="tag">[ one workflow ]</span><h2 class="h2">The weekly report, before and after</h2></div></div>
+<div class="flow">
+<div class="before">
+<span class="tag">[ before: __BEFORE_N__ people ]</span>
+<ol>
+<li><span class="n">01</span><span class="t">A rep types the numbers in by hand</span></li>
+<li><span class="n">02</span><span class="t">A manager checks them over email</span></li>
+<li><span class="n">03</span><span class="t">An analyst reconciles two sheets</span></li>
+<li><span class="n">04</span><span class="t">Someone chases the late ones</span></li>
+<li><span class="n">05</span><span class="t">Leadership sees it on Friday</span></li>
+</ol>
+</div>
+<div class="after">
+<span class="tag"><b>[</b> after: 0 people <b>]</b></span>
+<ol>
+<li><span class="n">01</span><span class="t">Data lands from the field system</span></li>
+<li><span class="n">02</span><span class="t">Checks run on their own</span></li>
+<li><span class="n">03</span><span class="t">Reconciliation is a query</span></li>
+<li><span class="n">04</span><span class="t">Nobody chases anybody</span></li>
+<li><span class="n">05</span><span class="t">The report is ready before anyone logs in</span></li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="wrap">
+<div class="section-head"><div><span class="tag">[ the route so far ]</span><h2 class="h2">Telecom, auto, pharma</h2></div><a class="link" href="/about/">Read the full story <span>→</span></a></div>
+<ul class="rows">
+<li><span></span><h3 class="h3">Vodafone</h3><p>Telecom. Cut my teeth on scale, across a distributed field organisation.</p></li>
+<li><span></span><h3 class="h3">CEAT Tyres</h3><p>Auto. Carried that discipline into channel and dealer performance systems.</p></li>
+<li><span></span><h3 class="h3">RPG Life Sciences</h3><p>Pharma, now. Heading digital, innovation and sales force effectiveness.</p></li>
+</ul>
+</div>
+</section>
+
+<section class="thesis">
+<div class="wrap"><p>Most of what breaks in a company isn't the technology. <em>It's what happens after it ships. Mostly, it's people.</em></p></div>
+</section>
+
+<section class="section">
+<div class="wrap">
+<div class="section-head"><div><span class="tag">[ the log ]</span><h2 class="h2">Writing, new and old</h2></div><a class="link" href="/archive/">Full log <span>→</span></a></div>
+<div class="cards">__LOG_CARDS__</div>
+</div>
+</section>
+
+<section class="close" id="contact">
+<div class="wrap">
+<span class="tag">[ contact ]</span>
+<h2 class="h2" style="margin-top:16px">Want fewer people in your process?</h2>
+<p class="lede">Sales force strategy, a digital rollout, or a cohort that needs facilitating. Start a conversation.</p>
+<div class="actions"><a class="btn" href="__CALENDLY__" target="_blank" rel="noopener">Book a call</a><a class="btn ghost" href="__EMAIL__">Email Raghav</a></div>
+</div>
+</section>
+"""
+
+def render_homepage(posts):
+    featured = [p for p in posts if p.get('featured')]
+    if featured:
+        preview = featured[:3]
+    else:
+        preview = ([p for p in posts if not p.get('archive')][:1] + [p for p in posts if p.get('archive')][:2])[:3]
+    tpl = (HOME.replace('__LOG_CARDS__', ''.join(post_card(p) for p in preview))
+               .replace('__ARCHIVE_COUNT__', str(len(posts)))
+               .replace('__BEFORE_N__', '4')
+               .replace('__CALENDLY__', CALENDLY).replace('__EMAIL__', EMAIL))
+    write('index.html', page_shell('Raghav | Humans are the bottleneck', tpl, active='home'))
+
+ABOUT = """
+<section class="page-head"><div class="wrap">
+<span class="tag"><b>[</b> digital transformation and sfe <b>]</b></span>
+<h1 class="h1">I build systems and write down what breaks them</h1>
+</div></section>
+<div class="wrap about-grid">
+<div class="body">
+<p>Technology has always been my first love. While the entire world was flexing on their first iPhone purchase, I was busy jailbreaking them for money. Ever since, I've made it a mission to fiddle with every new technology in much more serious ways.</p>
+<p>That instinct carried across three industries: <strong>telecom at Vodafone, auto at CEAT Tyres</strong>, and now <strong>pharma</strong>, where I lead sales force effectiveness, digital transformation and innovation at RPG Life Sciences.</p>
+<p>The pattern is the same everywhere. The technology works. What fails is the step where a person has to remember, re-type, forward or approve. So I remove the step, and I write down what that taught me.</p>
+<div class="note-box"><p><strong>A note on the name.</strong> This site started as pandatechie, a blog on Bitcoin, blockchain and the wider tech ecosystem, with __ARCHIVE_COUNT__ posts published since 2020. The name and the archive aren't going anywhere. They're kept in full in <a href="/archive/">the log</a>. What changed is the focus: the front door now leads with the writing and facilitation work that became the main thing.</p></div>
+</div>
+<div><div class="portrait"><img src="/assets/raghav-hero.jpg" alt="Raghav" width="800" height="1000"></div></div>
+</div>
+<section class="section" style="border-top:1px solid var(--line)">
+<div class="wrap">
+<div class="ledger">
+<div><div class="fig" data-val="__ARCHIVE_COUNT__">__ARCHIVE_COUNT__</div><p>posts since 2020</p></div>
+<div><div class="fig" data-val="50+">50+</div><p>cohorts, 9.2 average rating</p></div>
+<div><div class="fig" data-val="3">3</div><p>industries: telecom, auto, pharma</p></div>
+<div><div class="fig" data-val="0">0</div><p>manual steps I'm proud of</p></div>
+</div>
+</div>
+</section>
+"""
+
+def render_about(posts):
+    tpl = ABOUT.replace('__ARCHIVE_COUNT__', str(len(posts)))
+    write('about/index.html', page_shell('About | Raghav', tpl, active='about'))
+
+def render_404():
+    body = f"""<section class="nf"><div class="wrap">
+<span class="tag"><b>[</b> error 404 <b>]</b></span>
+<h1 class="h1">Nothing here.<br><span class="muted">A human probably moved it.</span></h1>
+<div class="actions"><a class="btn" href="/">Back to the front page</a></div>
+</div></section>"""
+    write('404.html', page_shell('Page not found | Raghav', body, active=''))
+
+def copy_static_assets():
+    dst = os.path.join(OUT, 'assets')
+    os.makedirs(dst, exist_ok=True)
+    skip = {'tailwind-config.js'}
+    for fname in os.listdir(ASSETS):
+        if fname in skip:
+            continue
+        shutil.copy2(os.path.join(ASSETS, fname), os.path.join(dst, fname))
 
 def main():
+    if os.path.isdir(OUT):
+        shutil.rmtree(OUT)
+    os.makedirs(OUT)
     posts = load_posts()
-    print(f"Loaded {len(posts)} archive posts")
+    print(f"Loaded {len(posts)} posts")
     render_archive_hub(posts)
     render_category_listings(posts)
     render_archive_all(posts)

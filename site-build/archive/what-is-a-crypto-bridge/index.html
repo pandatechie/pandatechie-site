@@ -1,167 +1,41 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What is a Crypto Bridge? | Raghav</title>
 <meta name="description" content="Imagine that you have saved enough money and plan to visit the alps of Switzerland. You have updated your winter clothing collection. Your newly purchased shade…">
+<meta name="theme-color" content="#0a0d14">
+<meta property="og:title" content="What is a Crypto Bridge? | Raghav">
+<meta property="og:description" content="Imagine that you have saved enough money and plan to visit the alps of Switzerland. You have updated your winter clothing collection. Your newly purchased shade…">
+<meta property="og:type" content="website">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">try{ tailwind.config = {
-    darkMode: "class",
-    theme: {
-        extend: {
-            "colors": {
-                "secondary": "#FF6A3D",
-                "surface-container-high": "#232328",
-                "outline": "#77777F",
-                "vibrant-magenta": "#E8598B",
-                "secondary-container": "#5C2A18",
-                "surface-container": "#1C1C21",
-                "on-surface-variant": "#9C9CA3",
-                "electric-azure": "#FF6A3D",
-                "background": "#0B0B0D",
-                "on-secondary": "#0B0B0D",
-                "surface-dim": "#050506",
-                "outline-variant": "#2C2C32",
-                "surface-container-lowest": "#131316",
-                "deep-obsidian": "#FF6A3D",
-                "primary-container": "#1C1B1D",
-                "surface-variant": "#232328",
-                "on-primary": "#0B0B0D",
-                "surface-container-highest": "#2A2A30",
-                "surface-gray": "#1C1C21",
-                "surface-bright": "#0B0B0D",
-                "surface-container-low": "#17171B",
-                "surface": "#0B0B0D",
-                "on-surface": "#F3F3F1",
-                "tertiary": "#F3F3F1",
-                "on-background": "#F3F3F1",
-                "primary": "#F3F3F1",
-                "surface-tint": "#9C9CA3"
-            },
-            "borderRadius": {
-                "DEFAULT": "0.125rem",
-                "lg": "0.25rem",
-                "xl": "0.5rem",
-                "full": "0.75rem"
-            },
-            "spacing": {
-                "gutter": "24px",
-                "container-max": "1280px",
-                "base": "8px",
-                "margin-desktop": "64px",
-                "margin-mobile": "20px"
-            },
-            "fontFamily": {
-                "headline-lg-mobile": ["Hanken Grotesk"],
-                "label-md": ["JetBrains Mono"],
-                "label-sm": ["JetBrains Mono"],
-                "headline-lg": ["Hanken Grotesk"],
-                "body-md": ["Inter"],
-                "body-lg": ["Inter"],
-                "headline-md": ["Hanken Grotesk"],
-                "display-lg": ["Hanken Grotesk"]
-            },
-            "fontSize": {
-                "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
-                "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
-                "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
-                "headline-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
-                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
-                "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
-                "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
-                "display-lg": ["72px", {"lineHeight": "78px", "letterSpacing": "-0.03em", "fontWeight": "800"}]
-            }
-        }
-    }
-}
- }catch(_e){}</script>
-<style>html{ background: #0B0B0D; }
-body{ background: #0B0B0D; }
-::selection{ background: rgba(255,106,61,0.3); color: #F3F3F1; }
-
-/* Custom scrollbar — coral thumb on dark track */
-::-webkit-scrollbar{ width: 10px; }
-::-webkit-scrollbar-track{ background: #0B0B0D; }
-::-webkit-scrollbar-thumb{ background: #3A3A40; border-radius: 6px; }
-::-webkit-scrollbar-thumb:hover{ background: #FF6A3D; }
-html{ scrollbar-color: #3A3A40 #0B0B0D; scrollbar-width: thin; }
-
-.magnetic{ transition: transform .25s cubic-bezier(.3,.8,.4,1); }
-.pandatechie-logo{ cursor: pointer; }
-
-.material-symbols-outlined{
-  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-}
-.glass-header, .glass-card{
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-}
-.glass-card{ background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.08); }
-.ghost-border{ border: 1px solid rgba(255,255,255,0.10); }
-.card-hover{ transition: border-color .3s ease, transform .3s ease; }
-.card-hover:hover{ border-color:#FF6A3D; transform: translateY(-2px); }
-
-/* Grayscale-to-color hover on log/post thumbnails — slick editorial touch */
-.thumb-duotone{ filter: grayscale(0.85) contrast(1.05) brightness(0.9); transition: filter .5s ease, transform .6s ease; }
-.group:hover .thumb-duotone{ filter: grayscale(0) contrast(1) brightness(1); transform: scale(1.03); }
-
-/* Numbered editorial list divider rows */
-.index-row{ border-top: 1px solid rgba(255,255,255,0.08); transition: background .3s ease, padding-left .3s ease; }
-.index-row:hover{ background: rgba(255,255,255,0.02); padding-left: 8px; }
-.index-row:last-child{ border-bottom: 1px solid rgba(255,255,255,0.08); }
-
-/* --- FIX carried over from the original Stitch export: the JS adds .reveal
-   on load and .active on intersect; without this CSS the observer ran and
-   did nothing. --- */
-.reveal{
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1);
-}
-.reveal.active{
-  opacity: 1;
-  transform: translateY(0);
-}
-
-nav{ transition: height .25s ease, box-shadow .25s ease, background-color .25s ease; }
-
-@media (prefers-reduced-motion: reduce){
-  .reveal{ opacity:1; transform:none; transition:none; }
-  *{ animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
-}
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
 </head>
-<body class="bg-surface font-body-md text-on-surface overflow-x-hidden">
-<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant/10 h-20">
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex justify-between items-center h-full">
-<a href="/" class="pandatechie-logo font-headline-md text-headline-md font-bold text-primary select-none">pandatechie <span class="font-label-sm text-label-sm text-on-surface-variant font-normal align-middle">aka Raghav</span></a>
-<div class="hidden md:flex items-center gap-8">
-<a href="/" class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors">Home</a>
-<a href="/archive/" class="font-body-md text-body-md text-secondary font-bold border-b-2 border-secondary pb-1">Log</a>
-<a href="/about/" class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors">About</a>
-</div>
-<a href="/#contact-footer" class="hidden md:flex items-center gap-2 px-6 py-2 bg-primary text-on-primary font-label-md text-label-md hover:bg-secondary transition-all">Contact Me</a>
-</div>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+<div class="wrap">
+<a href="/" class="logo">pandatechie <small>aka Raghav</small></a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+<nav class="nav-links" id="nav-links" aria-label="Main">
+<a href="/">Home</a>
+<a href="/archive/" aria-current="page">Log</a>
+<a href="/about/">About</a>
+<a class="btn" href="https://calendly.com/summon_panda" target="_blank" rel="noopener">Book a call</a>
 </nav>
-
-<main class="pt-20">
-<article class="py-16 reveal-item">
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop max-w-3xl">
-<a href="/archive/" class="font-label-sm text-label-sm text-secondary flex items-center gap-2">← Back to the log</a>
-<div class="flex flex-wrap gap-2 mt-8"><span class="font-label-sm text-label-sm bg-secondary/10 text-secondary px-3 py-1 rounded">CRYPTOCURRENCY</span></div>
-<h1 class="font-headline-lg text-[32px] md:text-headline-lg mt-6 leading-tight">What is a Crypto Bridge?</h1>
-<div class="font-label-sm text-label-sm text-outline-variant mt-4">2022-02-26</div>
-<div class="mt-8 ghost-border rounded-lg p-4 flex items-center gap-3 bg-vibrant-magenta/5">
-<span class="w-1.5 h-1.5 rounded-full bg-vibrant-magenta flex-shrink-0"></span>
-<p class="font-label-sm text-label-sm text-on-surface-variant">Originally published 2022-02-26 on the site's earlier chapter as a crypto/Web3 blog. Kept as-is for the record.</p>
 </div>
-<img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAoHCBUVFRgVFRYYGRgaHBoYGRwaFhgaGBwYGhgZHBgaHBokIS4lHB4rIxgZJjgmKy8xNTU1GiQ7QDs0Py40NTEBDAwMEA8QHhISHzQrJSw0NDQ0NDU0ND02NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDY0NDQ0NjQ0NDQ0NDQ0NDQ0NP/AABEIAKgBLAMBIgACEQEDEQH/xAAbAAABBQEBAAAAAAAAAAAAAAAAAQIDBAUGB//EAEEQAAIBAgQEAwQIBgADCQAAAAECAAMRBBIhMQVBUWEicYEGEzKRQlJiobHB0fAUI3KCsuGiwvEHFkNTkpOz0uL/xAAZAQADAQEBAAAAAAAAAAAAAAAAAQIDBAX/xAAmEQACAgICAgIBBQEAAAAAAAAAAQIRAyESMQRBE1EiMmFxgZEj/9oADAMBAAIRAxEAPwDyUCFoCE3EFoWhCABaFoQgAWhaEIAFoWhCADsx6mJeEI7ALQtHZDa9jbrY2+cVB8+V9oUAgUc/3/qBgR1ihTHQDbRbR2UdflrD0+criSNtC0dm/wCltIWHLTz/AFjoBtoWjso6j74ad/l/uPiA20LR1x0Pz/1EK8+UOICWhaLCHEBLQtFhFQCWiWiwkuICWiWjoSaKG2haLEiAS0LRYQAS0SLEgwFEICEACEIQAIQhABY7IYitaDNeUuNbJALeOKAQUGIZVJLoBDEi3gBJKLTY9yuTw2sFNhqQBpfWxOm8iooraE2a+l7ZbW0HY35k2tI4R232Jtslq02S99gSuYaqTzytaRkyajimWw+JR9E6i3MDoDIna5JsB2GwlUISEIuQ7ylEBLQtFAjwJdASPhTlLqcyA2J0BG1ri+5vsLyC0npkqQymxHMSapVDg5l8d/i+ZN+vrHQbKapeDS0mGci4UkWufIc+vrI7dhCh0QWljC4F6hCotzrzAACgFmZjoqi41JtArpr6fvpLOBX4f6m/BY1G3QnpDOJcJegFYlWViVDIxZQwsSp0FjY36HWxNjKE7CrTFRTQNv5g8JOwqprTN+V7sl+QqE8pzGGwb1HFNRZ7kHN4QmX4y9/hC2JJO1opQp0KMrVlaE6zCUMOwNDIvu7BTUKD3pc3/nZviWx1CA2y6G5JM5fE0GR3RhZ0ZkYfaUkH00kyg12CkmRQheEzaGT4nBvTyl1sHUMuoNwQDyOhsy6HUXHWV5bxeKZkpqzXCKcug0uxXe1z4UQa7BQJVktDQ2EUxJAwjY6JBgLEgI7L3HzgA2Edl7iGUdR98dANhHWHX7oWHU/L/cKASCxWW0VWgu9kisTGSQUzuYMRyltN7YEckSmTHIgGpivW6RqKW2URuttDJ6eFJ1O0gB9T32imoTpeONeySeqyDRRr1kdGnmOpsOsjEsth3IudB+HpNUr3QDXQIbCxPXp6dZJhqGd0DkjM6r9qzMB6bxisB8PzO/p0lvh+HY1KZsfjp/5rrKSvoT0ju+IeyooqQih6fPTxebDn5/hOP4hwfKC6aruV5gduonontBxWpQxCZTdSgLIdj4317HvM/i9BWVMRSFkqC5FrZX5i3LY6dQZqkmkmeZjzSTtf2ebhY602sVwdySyI2UnVrHIvUX5bjTykFfhLrqLN1toR6SeDPQWaLrfZSFZwuXMco2HnvaRZbectnCuqK+VsjEqrW8LMNwO4kdSgVJVlKsN1YFSPMHUb84qNOVlYiTUKmX53B33sDcekMsaVi6B7NOpiA4F9Nx1U7bH8jrL1TFO1NrkXYAO2VQ7hT4Q7gZntYbk7Cc8rEbevQ+Y5y3RxZAy8uh29Dy8jp5TVTT/UZuLXRewI+L0/OV+JYB8RlqUlL1ABTqIoJc5fClQDmpUKpPIpc/FJ8C4JI2Omh3/3I6Y8Y845RUkJOmyeoVoBMObPTC/zgtiHdj42U/WTQI3LIDsxvk1uAVw4REaorfA6qcjKdmLbJpuGIy632l/Hjxeg/OSYsn3ai5sctxyPhO8ylhT6KUujnsWgUhQwYAMAwvZgKjgML8jv6yCTYj6Pkf8AOpIZzSRaCJFiGZsoSJFiSWACEBFtABIRxWJaOgAR23n+EALfvWJl6fpCqJEiiFh1+UW46fOMoLkxQDy09dYhYxBCwFtCLm66/jFuOnzJlJEiQi5uw+UA56y0gH0KhU3FpM9ZnNvuH71iYegzsqIpLsbKo5zRWlToWzrnfxJUoulSmyG2jBwdeVj325zVNrQDuG4DO2UWzhC9nZVuAL+C9gTv8pbwdamKmGYMXDOudLMjK2cBbPqGGoOnSx3mexrVlUMWdaYKpmN8ov8ACt9T/qOoYNzY/COp3B7d5onJqkQ0vbPRParAu9VW2TIFLcr5nNvPUfOSlHbB1DVYMQ2ZWChfCuS1x10YTH4X7UulqThq+lrAXqW7/W9fnLfHvaWm1P3aEITbNm1KgG9gqXF7jmRKuqTPN+DIpUumSeyTXrVFvcZASv0dXte219I7F4TD1ab1qDZSiszJ/SLnw8ttxpKnsEVNWqQ7MxRblkCj4tLWY/lLWJoYeqj1aDZGRWZk20ANxl5eY0gn+TZOWPGXE4zH1WZkCk3UkgAnRrg3A5HSJUq4hM7sxvVUq7GzEqbXBbcbCdN7J06dTEOrKG/lNcWFvjTfvt98ucU4Oio1Wk4ZF+Jb3I1sQD+R1jfG6ZvHO4JRr/TiVxSH3SvTUol8wTwO4Jucz6m/4C9rRnuKbKSrEOXASnbwhDzNRiOoH49tIIoawS2bUaGxtoddpHXwKnlY9tvlBwOmOaLr9zMxWCZGdDZsnxFDnQf3DTfTzlRlmqzOilSSabMrMoZgr5eRsRy0jmwyVyTSW1RmstFEOQIBqxctppr6HaZuNGykZKVCPLp08juD5S3h8V4gTr2+l/8Ar8e0rVUykqRYgkHW9iDY9jIWWNScehtJmviXDG6m4t+u/QyTFDwL6fgZjLWI317/AEvnz8jLxxoZADytqOlreIbr947y1NMzcWqMjEfR8j/nUkUlxH0fI/5vIpyTWzRCQhCZsBI2OMbIZQ8N0hn6RghHyZI5Wi54yEVsCRfnL3A8Nh6lXLia5oJlJzhC92FrLYbXuTf7NuczgYtxzlXaAsY/Ce7Y5Wz08zBKgFldQTY7nKxGpQm4vrK0uYBaxuaSOwOhAQurdmFireu00OI+z9ZatRUosEV3Cag+AMQu5udLbwUG+hOUVpsw5ddaOTQsXsOujcwdLEb6iR4nCOlg6MndlIv5HY+kiYjYD1jrjZSaobJVo3F1N7DXkR152t+PSLRrAaOuZdexF97H0gtEtqtiel9deQ66fsxxRLZEDH0qZJsBc9BuT0Ef764IdbnkdiDoNfTlt2k3C1TOC7UwoBP80VSjHYKfdguN730+H56odmhWo+4Qo6XquPGlXDMj09GAem+bUX7WNttJFgMGXOZ72566sekq4ipnc2AAvZQrOygDYKXJYjz11nRUKQRQo5D7+ZmsI2yJSaQ5mVFudAImQuiubhSNAts7dgdlHVvxjHwvvHRC1luL+p1J7AfnNd1DU0ZQAuUZRuAv0Rfnpz5785t7o5MuRQSbfsxa1I5bFgifUXRT/Ud3Pc3lEvfS1h++fOaOIw5J1lZsPHwro1hmjJWbHsfxWnhqjmpcK6hbgXykG92G9vK82sdwVVQ1aDh6dix1BOW3isRowtfTfznGiiZbwtapTDKjlVcFWA+FgRY3G1++8ONO0Z5cSm+SezoPYxFGJfKLXpN/nTlvifDlVHq0Kl0N86355tR315GZ3sdWSnXYuwXMhUE7Zi6G1+Wx3mdiXYO4UkBmYGxIBGYmx6yafI55wfJR7/c3OA5Gw9ZGSy5iwYC/jKCw+yRZT01MysRQN1COCRclbb9bHnbp668tn2ep2wmJ/v8A/jEzMJTzMLciP390qPbJlL43f0ZSOHB+REzcXhshuNjt27S5iSFqBwLB7kjkDnZHA7ZlJA5AgSeqmZSvX9iJq0egnRWSj/EpZEPvEFlSlQUJluLu7hr9eW/nMYgy1QYK6llUi+ofNktt4gpDEDfTpH8UQK5KFSGF/Ajog5EKr+K2m/eYtGyM6pIrkG4NjJ3A/f6yNtOXzktFkNWoWte2gtoLcyfzMZJWuR8+0agAuSwuNgL3v1BHTfeQ0SMiSXINwCbC5121trbbX8RGWvt8v0mbQDTGR5jDMmUAhAQiAIQhABVBOgFzyA3J6Cdxwb2aRAGqgO+9jqq9gPpHufSY3sRiUTGUy3MMqk8mZbD56r/dPWlZG+JVPmoM6sEE1b2cHl53BqPX7nL4vG06KhnYKOXe3IKNT6TMq+12HZiTn1JJIXTU32vf7pqe3Hs2a6LUw6AupIZQxBZT9UE5bg68ib9rTy0wyZZRdJBhxQyRuzu6PFKeIJym/wBlhY28ufpM3iXA0YFqYyt9UfC3a30T90yOB4V2qKyghVNy3K3MA8ydvWdiTNYf9IfkjRr45VFnnxjlJGoNvKPxtVWqOy2sXYjyJOvrI5zLTOkBNj2dqOHfI1RTluSmKp4bQEA5ncEMLkabzIRCZbwNTI6kquW9jnpLUAB0LZG0YgaiaRQPoYhy6Dcc/Lp2lxOIVPrX9B+kXimEZHzlXCPdkZ6QpZtixVASFW7aW5ES1wsIy2KrmHUXuOs1hbdJik1V0T4RXZ1Z2CqTZtdAjAqzeYBJnS8CGfDhCLPTLU3HMEMbfd94Mwa1BWsDsOV7A+cl4bj2WoGpXL2CujGy1VGg1+i46nfzuGuSa2jj8jF82NxXa2jYr4TtKjYTtOioVEqi66MPiQ6Mp5giJUwx6S4zVbPHjOeKVSs5o4WKML2m9/CjpGnD9pbOiPmqtsxRhpKmFmuuH7SRMNF/IS81VrYvDrLhq6X1KuQOZGS2kpcPpe7V6jiyqM2u9hflNJkVFzOQoHM/vUzC4rxQOBcfy91TZqhGxP1U/Hlr8MWnaQsanne1S9mJWoMypfTwlz1u7sQLf05T/dJ4wVWdi7c9fP8AQdhG1awXffkBvKPW3dGPV1uepMu8dcsy3Yt4TqcUuK58mA8HPwyTCUnrVAVRyqeI+7VXcAXsQjEK2o1HS8o8QxGdy1wRsD7tKZIGxKJ4QZjLs2RRaRtJGkbSGaETCb68AxDojUVLhSL3CDK7EnTW7LYA3I52jvZLgAxjuGJtTVWyjTPmJFs3Lb/YnppC5PdKvuyABl2Y25g8wbRJHH5OaUK4q/s8u/7sVkLiqqLkAAGaxcuTZl0IbLzGlhOfInuNSvTprZ1XJYeDe1un1Z5J7RYGnSdTSzZXzGza2Itsd7a85MoatE+Pnc5O/wCjKzdf9xhA6/jFjTOdncIIQEJIBCEIAKJ2PBfbQqAtcFraB11a32l5+Y+U44RxPID9ZpCTi7TMsmKGRVJHp3F/amjpTV7ZkRibMPC6K1r20JzX9ZhHEYa981K/9l5z1WqlWxY+7qZVW51psFQIt+aGyjXUafRicR4LiMOqvWouiubIzAZWNr6MDbbXuNZq87WmkZx8eMFUToKvG6CbPm6BQT9+0yMf7QVKnhTwL6Zj5nkOwmLHCRLNJ6NI4orZYGNqfWPrqPUHQjsZYwWGXEOqKUp1G2LG1I6E631Q6crgnSwmfFy3HaJFtfRZ4hgzRqNTZkYqQCyNmQ3AOh9ZCg67Rgj1bkf9iaxGjTwNemymnU93TU6mqUd6ihbWRAGsNt7c9TaJXwtSiylldL+JCy5Sy3sGynbylJbef3S5hsZlDKVQ57KzsgeoqjkhY2U2/AWIloVGrhcYHHi8J27E9pLUog6jRuttZnVcOjB3pPZEyqBVdfeuTvlReW56DrF97UpHK6spsDlcEGx1BAOs2jNPszcPouvWqAguM+X4WBKuv9LjUetxNXDe0TjTOCOlVDf/ANxL38yomPTx6ncEfeJN7xG5qfOPjFmcoKSqUbOlpcfB3pg/0Vqbf8JIMsDiy/8Ak1f/AEL/APacj/DodvuMP4Ze8PjRzvxML9HWPxhR/wCGw/remn4tKeI483JkT+kGo/odE++YIoqP+sMyDmPxgsaKj42KPUSxXxzObgFj9epZrf0r8K+Wsre6uczksTqbm+vc8418Wo21+6Qe8dzlUE7mygk2G501lpUdCj6WixXxIXQan97xuADuxVELvYsbWvYchf8AKNw2FQZHrN/KckH3bIXUjkVOo5HykdbHWGSmBkViUdkQVbHkWG/XnIcvorjqkTcXZVXIqowNjnalkqo3NLhzcaeWukyEpM3wi/4SWpWLnxE/kPSSU8USVRVGrBQfMgfPWRpse4xKdSmVGu50toSOtxIXpm5sCbdvlOqPsxXqOCFXIQFDtmCObDVb2JNzbpeRY7gtWjRdnRky/BsUJAJbW+mm2nWTUfbJ+eOtlj/s0qlK9YHmi39H/wBmekuiVAAbev5Hcek8l9ja+So7X1Kj/Kd/hceDzjWNSVo4fKlOORurWjFpYOrXYn6Nz4m0Ua8up8pge3uCSl7gKSxIqZiet0tYchvO6xOOA0nAe3OIztS7B/xWPLfBk+LKUsqdUtnLGMMfGmcDPXEEICEkAhCEACPTztGRQY12SOK3/wByzWxlaoqo9V3RPgV3ZlXl4QTYaaSqWgTH+IDio5epjg4Gwv3MiiiNS+iiRbc9TFJHPXsNhDPfTQCOzqvwi56mWqJIyLR3uyBe2kfTax2zHryEl9+hGVwTrcOm69spNnXtoe80VUBApl1aQNLOt8yNlcfZf4HHQXDKe+T606D2b4JhSprVqq1FXUqCUReme9m9NB5yD2i4phmfNhEKP8LsnhRl08OS1m1AN9NhvKrVmfzLlxSf81owlbmJep8QcZySHaouVncZ3t9ljsTYC82+DezmJrjM/u6aEXBeihdjbSy2DAdyRMnidFqFQ06iUSw5oWtb+1xY9iLylY1kjJ0mmx1OrQZqYdGRFW1RkbO7tr4hmsF5actd4wImRnz2fPZUykkpa+Yvt2tGUnpMQrLkvcBw5Kg8iQQSVvvY3G+trGKojIxRhZgbEfvcc78wZSZVGkvDwagprVpHw5s+eyDw3K5rfFy85D7k+797mW2fJlzeO+XNfL9XlfrKYaOzzRSFRpjh9qhpmrSHhzZ890PhvlzW+Ll5yD3ae7D5/HmylMpzBbXzBtu1usqZoZo+QqL9R6Cs4VXdCtqbMcjq2niIFwRvpz7SM8RcZCtkZBlV0GRyPtEbnW1/neVM0Qt0+UTY6B2ubnfmecjMUt++cH05aDe42J++Q2MjYzrvYbgiVUbEEBnSrlVW+EhVRgfO7HftOOf8f3r0nef9nWMCUqinnUJ/4EH5SdvoyzyUYNs6jEkVCFe4K/QJsAOeUbeso8Rx1Jab0SA6sCuU6gA6afu00+JlXpOw3CMRz1Cm1u95zGF4OzeKqcg3t9M/p6wgr7/w8vjCL52crh6KU8Q4QEKUUgE3tdtr+k2aOIImF7XOKeK/lHKAijQ3vqb36yLBcZB0fwnqPh9ekqM4p8ej0FFzipfaOjrYkmcx7TNcp5P/AMsmxvGVXRPEev0R+sw8RiHc3Y3P3DyHKRnyR48UaYsfF2RGMjjGziZ0AIQEIgCEIQAIQhAAiiJFgAQhCADhHJl538oiLeSBwu2p6zSP2A57kajKshMGcneErlZI+hWZGzIxU7XHTmD1HY6TofZ3i+HpvmqUVV+TgEqp/o+j5r8hObgJpF+xSipRaZ2nFOPYuswpUUZFb4ShzMy9Q48IXyOnMy7wj2TRB7zFMDbUqGsg53Z+fpYec43h/EqtBroxX6ynVT5r+e/eaGKxrYtlBqBDceBzamPtK4Fj5ML9CZopfZzywSSrG0l7a7Og9o/aXDPT9xSpI6qLKxXKid0tY376DzlXgfAsTiFBIRUC2VqqAkgXsF0zlfWwG3SXsDwzC4RRUrMHcbFhoD9hOZ87nylPi3tpVqeCgCinTNu7X0AA+j6XMbWtkQlL9ONOvbZm8Sw7UHNOrSTMNfA72IOxFmsPUAxFZHXIlFs9tCGJsc9y7EnRcvhsRYaG8qtRCEmsxzblFN6hP22Nwnrduw3kdbGMwyABE3yLcAnkWO7nuxPa0VnWk62SV0CkAOrHnluVB6BvpeY07mLSpZ/hOtrkGw58j0t1tKeaGaOx0SkxpaS/xZN84z6WF9+dtd+cYcK+XNbS2bfW3XvCwVljhdHPUVLFuZA0YgbgHrN+t7IVAxLVkUsMygksSbXCNtryvYzf9kuDqlCliKag1HS7ZtzffK3LymvnXNmbwsAQQ41sfxhZ5+fNkjL8eujzfjfBjh6SFgMxILHKwszfQvezAW3HWL7OYkqjW+v/AMqzruM8QpOnuSodbg+La428v3tPNK7mnUfISLMQNb6AmwPX1j3GmzXC3kg4z7PScFxcjcyvjeKFtjOQwfGxs/hPUag+m4lbG8aZtE0H1jv6DlLeSKVkR8VKV0M9oXzVifsr+czLwZidSbnvvEnHKVts7oqlQQhEMyZQkSLEiYAIQEIgCEIQAIQhAAhCEAFhEiwAVY9/TyEjjs1tpSegJFpgasbducUIDrsPvMjDRCZakvoksWU/ZHXmYGquyiw5nnK8WWpAWSVtoLDmx39BJEqgaILdWMpMxO8FNjteWpgabYsBQjXqKNBc2K/0Puvkbr2ifx2UWpAoDoWJvUYcwXsMo7KB3vK9Z8wHiu3IKNBEamqjVteg/WNq2CANDNFWjYZmYDtzglLTMSFHeOmOwzQzRVpXGYkAciZCWg7QyTNHGs1rZjbpc2+UgLRM0mwPQfZfj70qSJcOgFspO2p0B5eU3uM8Qp1qGZD4swup0YA3v6eU8jo4hkN1JB/e45zXoceGU51Ob7Ox/SaRcW032jlnhbdo32YDfX8JxWOe9RyNi7Ht8RkmM4i9TQmy/VG3qecqScmRS6Lx4+IQhEmDZqEIQkNgIYkWJEUESLGyWAAxbwhEAXheEIAF4XhCABeF4QgAXheEIALeF4QgAXi5oQlAF4XhCNMBc0LiEJVkhm7wDd4QjUmAubvFL33P3xISuTAVql9z98S8IQ5MAvC8IRcmAmaF4QicmAXhmhCLkwEvC8ISWygzRLwhEAXheEJICXiEwhBgf//Z" alt="" class="w-full rounded-xl ghost-border mt-10" loading="lazy">
-<div class="prose-post font-body-lg text-body-lg text-on-surface leading-relaxed mt-10">
-<p>Imagine that you have saved enough <strong>money</strong> and plan to visit the alps of <strong>Switzerland</strong>. You have updated your winter clothing collection. Your newly purchased shades are packed. While you are brushing your skiing skills while watching that <strong>YT video</strong>, you realize, that you are yet to sort out the currency exchange. Yes, the <strong>medium of exchange</strong> in <strong>Switzerland</strong> is going to be <strong>Swiss Francs</strong> and not <strong>INR, YEN, EURO</strong> etc.</p>
+</header>
+<main id="main">
+<article class="post"><div class="wrap"><div class="col">
+<a class="back" href="/archive/">← Back to the log</a>
+<div class="meta"><span class="tag"><b>[</b> cryptocurrency <b>]</b></span><span class="tag">26 Feb 2022</span></div>
+<h1>What is a Crypto Bridge?</h1>
+<div class="legacy">Published 26 Feb 2022 in the site's earlier chapter as a crypto and Web3 blog. Kept as written, for the record.</div><img class="cover" src="data:image/jpeg;base64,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" alt="" loading="lazy" onerror="this.remove()">
+<div class="prose"><p>Imagine that you have saved enough <strong>money</strong> and plan to visit the alps of <strong>Switzerland</strong>. You have updated your winter clothing collection. Your newly purchased shades are packed. While you are brushing your skiing skills while watching that <strong>YT video</strong>, you realize, that you are yet to sort out the currency exchange. Yes, the <strong>medium of exchange</strong> in <strong>Switzerland</strong> is going to be <strong>Swiss Francs</strong> and not <strong>INR, YEN, EURO</strong> etc.</p>
 <p>Let's try to find <strong>blockchain</strong> analogy of this scenario. Think of any blockchain like <strong>Ethereum</strong>, as a city. The standard (<strong>ERC20</strong>) for that blockchain (city) is it's currency. You cannot interact with <strong>dApps</strong> (Local vendors) until you have <strong>ERC20 tokens</strong>.</p>
 <p>Since each blockchain has it's own standard (eg. <strong>Binance has BEP20</strong>), it is important to convert <strong>assets</strong> (<strong>currency</strong>) native to one blockchain to the other. This is exactly what a bridge helps you accomplish.</p>
 <p>Simply put, a <strong>blockchain bridge</strong> is a connection that allows transfer of <a href="https://pandatechie.in/2021/11/22/what-is-the-difference-between-coin-and-token/">tokens</a> from one bridge to another. These bridges can or cannot follow the same standard.</p>
@@ -190,168 +64,18 @@ nav{ transition: height .25s ease, box-shadow .25s ease, background-color .25s e
 <h3>B. Speed:</h3>
 <p><strong>Bridges</strong> are often <strong>slow</strong> and <strong>unreliable</strong>. They can sometimes take up to hours and days in some cases to deliver your assets. Compare this with <strong>blockchain transactions</strong> that take no more than 10 minutes to execute.</p>
 <h2>Conclusion:</h2>
-<p>A few examples of bridges are <strong>xPollinate, Matic Bridge, B</strong>i<strong>nance Bridge</strong>. While this was pretty much about how <strong>bridges</strong> work, I wanted to hear from you guys. Have you ever used a bridge before? Was it a smooth experience or a <strong>rocky road</strong>?</p>
-</div>
-</div>
-</article>
+<p>A few examples of bridges are <strong>xPollinate, Matic Bridge, B</strong>i<strong>nance Bridge</strong>. While this was pretty much about how <strong>bridges</strong> work, I wanted to hear from you guys. Have you ever used a bridge before? Was it a smooth experience or a <strong>rocky road</strong>?</p></div>
+</div></div></article>
 </main>
-<style>
-.prose-post h2{font-family:'Hanken Grotesk',sans-serif; font-size:26px; font-weight:600; margin-top:40px; margin-bottom:14px; color:#F3F3F1;}
-.prose-post h3{font-family:'Hanken Grotesk',sans-serif; font-size:20px; font-weight:600; margin-top:28px; margin-bottom:10px; color:#F3F3F1;}
-.prose-post p{margin-top:14px;}
-.prose-post ul, .prose-post ol{margin-top:14px; padding-left:22px;}
-.prose-post li{margin-top:6px;}
-.prose-post img{margin-top:20px; border-radius:10px; border:1px solid rgba(255,255,255,0.1);}
-.prose-post a{color:#FF6A3D; text-decoration:underline; text-underline-offset:3px;}
-.prose-post blockquote{margin-top:18px; padding-left:18px; border-left:3px solid #FF6A3D; color:#9C9CA3; font-style:italic;}
-.prose-post code{background:rgba(255,106,61,0.12); padding:2px 6px; border-radius:4px; font-family:'JetBrains Mono',monospace; font-size:14px; color:#F3F3F1;}
-</style>
-<footer id="contact-footer" class="w-full py-12 bg-surface-container-lowest border-t border-outline-variant/10">
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-base">
-<div class="mb-8 md:mb-0 text-center md:text-left">
-<div class="font-headline-md text-headline-md font-bold text-primary mb-2">pandatechie</div>
-<p class="font-label-sm text-label-sm text-on-surface-variant">© 2026</p>
+<footer class="foot-site" id="contact-footer">
+<div class="wrap">
+<div>
+<div class="h3">pandatechie</div>
+<p class="tag note">© 2026 Raghav. The misanthropy is a bit. The automation is not.</p>
 </div>
-<div class="flex flex-wrap justify-center gap-3">
-<a href="https://github.com/pandatechie" target="_blank" aria-label="GitHub" title="GitHub" class="w-10 h-10 rounded-full border border-outline-variant/20 flex items-center justify-center hover:border-electric-azure hover:text-electric-azure text-on-surface-variant transition-colors"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.08.78 2.17 0 1.57-.01 2.83-.01 3.22 0 .3.2.66.79.55A10.97 10.97 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg></a>
-<a href="https://linkedin.com/in/rgvd" target="_blank" aria-label="LinkedIn" title="LinkedIn" class="w-10 h-10 rounded-full border border-outline-variant/20 flex items-center justify-center hover:border-electric-azure hover:text-electric-azure text-on-surface-variant transition-colors"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.15 1.45-2.15 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
-<a href="https://instagram.com/pandatechie_" target="_blank" aria-label="Instagram" title="Instagram" class="w-10 h-10 rounded-full border border-outline-variant/20 flex items-center justify-center hover:border-electric-azure hover:text-electric-azure text-on-surface-variant transition-colors"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1"/></svg></a>
-<a href="https://twitter.com/pandatechie_" target="_blank" aria-label="X (Twitter)" title="X (Twitter)" class="w-10 h-10 rounded-full border border-outline-variant/20 flex items-center justify-center hover:border-electric-azure hover:text-electric-azure text-on-surface-variant transition-colors"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M18.3 3H21l-6.6 7.55L22 21h-6.14l-4.8-6.28L5.5 21H2.8l7.03-8.03L2 3h6.28l4.34 5.74L18.3 3Zm-1.08 16.17h1.5L7.86 4.72H6.25l11 14.45Z"/></svg></a>
-<a href="https://calendly.com/summon_panda" target="_blank" aria-label="Calendly" title="Calendly" class="w-10 h-10 rounded-full border border-outline-variant/20 flex items-center justify-center hover:border-electric-azure hover:text-electric-azure text-on-surface-variant transition-colors"><span class="material-symbols-outlined text-[18px]">calendar_month</span></a>
-<a href="mailto:dudejaraghav@gmail.com" aria-label="Email" title="Email" class="w-10 h-10 rounded-full border border-outline-variant/20 flex items-center justify-center hover:border-electric-azure hover:text-electric-azure text-on-surface-variant transition-colors"><span class="material-symbols-outlined text-[18px]">mail</span></a>
-</div>
+<nav class="links" aria-label="Elsewhere"><a href="https://github.com/pandatechie" target="_blank" rel="noopener">GitHub</a><a href="https://linkedin.com/in/rgvd" target="_blank" rel="noopener">LinkedIn</a><a href="https://instagram.com/pandatechie_" target="_blank" rel="noopener">Instagram</a><a href="https://twitter.com/pandatechie_" target="_blank" rel="noopener">X</a><a href="https://calendly.com/summon_panda" target="_blank" rel="noopener">Calendly</a><a href="mailto:dudejaraghav@gmail.com" target="_blank" rel="noopener">Email</a></nav>
 </div>
 </footer>
-<script>// Reveal on scroll — see site.css .reveal / .reveal.active
-(function(){
-  var observerOptions = { threshold: 0.12 };
-  var observer = new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-      if (entry.isIntersecting) {
-        entry.target.classList.add('active');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, observerOptions);
-
-  document.querySelectorAll('section, .bento-item, .reveal-item').forEach(function(el){
-    el.classList.add('reveal');
-    observer.observe(el);
-  });
-
-  // Sticky navbar subtle shrink
-  var nav = document.querySelector('nav');
-  if (nav) {
-    window.addEventListener('scroll', function(){
-      if (window.scrollY > 50) {
-        nav.classList.add('h-16', 'shadow-sm');
-        nav.classList.remove('h-20');
-      } else {
-        nav.classList.add('h-20');
-        nav.classList.remove('h-16', 'shadow-sm');
-      }
-    });
-  }
-
-  // Smooth scroll for in-page anchors
-  document.querySelectorAll('a[href^="#"]').forEach(function(anchor){
-    anchor.addEventListener('click', function(e){
-      var target = document.querySelector(this.getAttribute('href'));
-      if (target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth' });
-      }
-    });
-  });
-
-  // Card hover micro-interaction
-  document.querySelectorAll('.card-hover').forEach(function(card){
-    card.addEventListener('mouseenter', function(){ card.style.borderColor = 'rgba(255, 106, 61, 0.5)'; });
-    card.addEventListener('mouseleave', function(){ card.style.borderColor = ''; });
-  });
-
-  // Count-up on stat numbers — was in the original mockup, dropped during the
-  // Stitch port, restored here. Add data-count="N" (optionally data-suffix="+")
-  // to any element to make it count up when it scrolls into view.
-  var counters = document.querySelectorAll('[data-count]');
-  if (counters.length) {
-    var counterIO = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if (entry.isIntersecting) {
-          var el = entry.target;
-          var target = parseInt(el.dataset.count, 10);
-          var suffix = el.dataset.suffix || '';
-          var duration = 1000;
-          var start = performance.now();
-          function tick(now){
-            var progress = Math.min((now - start) / duration, 1);
-            var eased = 1 - Math.pow(1 - progress, 3);
-            el.textContent = Math.round(eased * target) + suffix;
-            if (progress < 1) requestAnimationFrame(tick);
-          }
-          requestAnimationFrame(tick);
-          counterIO.unobserve(el);
-        }
-      });
-    }, { threshold: 0.4 });
-    counters.forEach(function(el){ counterIO.observe(el); });
-  }
-
-  // Magnetic pull on primary buttons — cursor nudges the button toward itself
-  // within a small radius. Skipped entirely on touch devices.
-  if (window.matchMedia('(pointer: fine)').matches) {
-    document.querySelectorAll('.magnetic').forEach(function(btn){
-      btn.addEventListener('mousemove', function(e){
-        var rect = btn.getBoundingClientRect();
-        var x = e.clientX - rect.left - rect.width / 2;
-        var y = e.clientY - rect.top - rect.height / 2;
-        btn.style.transform = 'translate(' + (x * 0.25) + 'px, ' + (y * 0.35) + 'px)';
-      });
-      btn.addEventListener('mouseleave', function(){
-        btn.style.transform = '';
-      });
-    });
-  }
-
-  // Panda easter egg — click the wordmark 5 times, bamboo leaves fall.
-  // Purely decorative, self-contained, doesn't touch layout.
-  var logo = document.querySelector('.pandatechie-logo');
-  if (logo) {
-    var clicks = 0, clickTimer;
-    logo.addEventListener('click', function(e){
-      clicks++;
-      clearTimeout(clickTimer);
-      clickTimer = setTimeout(function(){ clicks = 0; }, 1200);
-      if (clicks >= 5) {
-        clicks = 0;
-        e.preventDefault();
-        spawnPandaBurst();
-      }
-    });
-  }
-
-  function spawnPandaBurst(){
-    var emojis = ['🐼', '🎋', '🐾'];
-    for (var i = 0; i < 24; i++) {
-      var span = document.createElement('span');
-      span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-      span.style.cssText = [
-        'position:fixed', 'top:-40px', 'left:' + (Math.random() * 100) + 'vw',
-        'font-size:' + (18 + Math.random() * 20) + 'px',
-        'z-index:9999', 'pointer-events:none',
-        'transition:transform 2.4s cubic-bezier(.3,.8,.4,1), opacity 2.4s ease'
-      ].join(';');
-      document.body.appendChild(span);
-      requestAnimationFrame(function(el){
-        return function(){
-          el.style.transform = 'translateY(' + (window.innerHeight + 80) + 'px) rotate(' + (Math.random() * 360) + 'deg)';
-          el.style.opacity = '0';
-        };
-      }(span));
-      setTimeout(function(el){ return function(){ el.remove(); }; }(span), 2600);
-    }
-  }
-})();
-</script>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>
