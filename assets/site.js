@@ -177,7 +177,7 @@
       fetch(ENDPOINT, {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
         body: JSON.stringify({_subject: 'pandatechie: ' + q.slice(0, 80), _template: 'table', _captcha: 'false',
           question: q, answer: answer, email: f.email.value.trim() || '(not given)', page: location.href})})
-      .then(function(r){ return r.json().then(function(d){ if (!r.ok || String(d.success) !== 'true') throw 0; }); })
+      .then(function(r){ return r.json().then(function(d){ var m = String(d.message || ''); if (String(d.success) === 'true' || /activat/i.test(m)) return; console.warn('form:', r.status, m); throw 0; }); })
       .then(function(){
         st.className = 'status tag ok'; st.textContent = 'Received. A human will read it, eventually.';
         f.answer.value = ''; f.email.value = ''; f.classList.add('sent');

@@ -346,3 +346,27 @@ b.hu{color:var(--human)}
 .ask-row input[type=email]{flex:0 0 240px;height:48px;padding:0 16px}
 .ask .status{display:block;margin-top:12px}
 @media (max-width:720px){.ask-row input[type=email]{flex:auto}}
+
+/* ================= v2.4: questions are a conversation, not cards ================= */
+.qs{display:block;grid-template-columns:none;border-top:1px solid var(--line2)}
+.q{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:8px 32px;align-items:baseline;padding:40px 0;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;position:relative;transition:background .2s var(--ease)}
+.q::before{content:"";position:absolute;left:0;top:-1px;width:0;height:2px;background:var(--k);transition:width .4s var(--ease)}
+.q:hover,.q.open{transform:none;border-color:var(--line);background:color-mix(in srgb,var(--k) 4%,transparent)}
+.q:hover::before,.q.open::before{width:96px}
+.q .tag{padding-left:0}
+.q p{font-size:clamp(24px,2.8vw,36px);line-height:1.2;letter-spacing:-.03em;font-weight:500;max-width:900px}
+.q .open-reply{white-space:nowrap;color:var(--ink2)}
+.q:hover .open-reply{color:var(--k)}
+.q .reply-body{grid-column:2 / -1}
+.q.open .reply-body{margin-top:24px;padding:20px;background:var(--bg);border:1px solid var(--line2);border-left:2px solid var(--k);border-radius:var(--r);gap:12px}
+.q.open .reply-body::before{content:"> reply";font-family:var(--mono);font-size:13px;line-height:20px;color:var(--k)}
+.q textarea{font-family:var(--mono)!important;font-size:15px!important;background:transparent!important;border:0!important;padding:0!important;min-height:96px}
+.q input[type=email]{font-family:var(--mono)!important;font-size:14px!important;background:transparent!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;padding:12px 0 0!important}
+.reply-form input:-webkit-autofill{-webkit-box-shadow:0 0 0 40px var(--bg) inset;-webkit-text-fill-color:var(--ink);caret-color:var(--ink)}
+.ask input:-webkit-autofill{-webkit-box-shadow:0 0 0 40px var(--raise) inset}
+.q .reply-actions .btn{height:40px;padding:0 20px}
+@media (max-width:720px){
+  .q{grid-template-columns:1fr;padding:32px 0}
+  .q .reply-body{grid-column:1}
+  .q .open-reply{justify-self:start;margin-top:8px}
+}
