@@ -441,3 +441,7 @@ body,.nav,.card,.q,.ev,.note-box,.legacy,.tally{transition:background-color .3s 
 [data-theme="light"] .theme-btn .i-sun{opacity:1;transform:none}
 [data-theme="light"] .theme-btn .i-moon{opacity:0;transform:rotate(90deg) scale(.6)}
 @media (max-width:720px){.theme-btn{left:16px;bottom:16px}.tally{right:16px;bottom:16px}}
+
+/* make the switch findable on dark */
+.theme-btn{background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:0 4px 16px rgba(0,0,0,.35)}
+.theme-btn:hover{border-color:var(--machine);color:var(--machine);background:var(--ink)}

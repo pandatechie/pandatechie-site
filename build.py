@@ -13,6 +13,7 @@ CONTENT = os.path.join(ROOT, 'content-source/archive')
 OUT = os.path.join(ROOT, 'site-build')
 ASSETS = os.path.join(ROOT, 'assets')
 POSTS_PER_PAGE = 12
+BUILD = datetime.now().strftime('%Y%m%d%H%M%S')
 CALENDLY = 'https://calendly.com/summon_panda'
 EMAIL = 'mailto:dudejaraghav@gmail.com'
 
@@ -103,7 +104,7 @@ def page_shell(title, body, description="Raghav. Digital transformation, sales f
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v={BUILD}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -137,7 +138,7 @@ def page_shell(title, body, description="Raghav. Digital transformation, sales f
 <nav class="links" aria-label="Elsewhere">{socials}</nav>
 </div>
 </footer>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v={BUILD}" defer></script>
 </body>
 </html>"""
 
