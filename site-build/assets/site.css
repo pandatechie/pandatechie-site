@@ -376,3 +376,30 @@ b.hu{color:var(--human)}
   -webkit-mask-image:linear-gradient(to top,transparent 0,#000 24%);mask-image:linear-gradient(to top,transparent 0,#000 24%)}
 .hero .portrait.live img{opacity:0}
 .hero .portrait{animation:none}
+
+/* ================= v2.8: field evidence, bento ================= */
+.ev-lede{max-width:420px;font-size:17px;line-height:28px}
+.ev-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:112px;gap:12px}
+.ev{position:relative;margin:0;overflow:hidden;border-radius:8px;background:var(--raise);border:1px solid var(--line)}
+.ev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.6) brightness(.88);transition:filter .5s var(--ease),transform .8s var(--ease)}
+.ev:hover img{filter:none;transform:scale(1.03)}
+.ev::before{content:"";position:absolute;left:0;right:0;bottom:0;height:70%;z-index:1;background:linear-gradient(to top,rgba(10,13,20,.92),rgba(10,13,20,.55) 45%,transparent);pointer-events:none}
+.ev::after{content:"";position:absolute;left:0;top:0;width:48px;height:2px;background:var(--k);z-index:2}
+.ev figcaption{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;display:flex;flex-direction:column;gap:2px}
+.ev figcaption .tag{display:inline-flex;align-items:center;gap:8px;color:var(--ink2)}
+.ev .cap{font-size:15px;line-height:22px;color:var(--ink);letter-spacing:-.005em}
+.ev-a .cap{font-size:20px;line-height:28px;max-width:520px}
+.ev-a{grid-column:1 / 7;grid-row:span 4}
+.ev-b{grid-column:7 / 10;grid-row:span 4}.ev-b img{object-position:left top}
+.ev-f{grid-column:10 / 13;grid-row:span 2}.ev-f img{object-position:center 35%}
+.ev-g{grid-column:10 / 13;grid-row:span 2}
+.ev-d{grid-column:1 / 6;grid-row:span 3}
+.ev-c{grid-column:6 / 10;grid-row:span 3}
+.ev-e{grid-column:10 / 13;grid-row:span 3}.ev-e img{object-position:center top}
+@media (max-width:900px){
+  .ev-grid{grid-template-columns:1fr 1fr;grid-auto-rows:160px}
+  .ev-a,.ev-d{grid-column:1 / -1;grid-row:span 2}
+  .ev-b,.ev-c,.ev-e,.ev-f,.ev-g{grid-column:span 1;grid-row:span 2}
+  .ev-g{grid-row:span 1}.ev-f{grid-row:span 1}
+}
+@media (max-width:560px){.ev-grid{grid-auto-rows:140px}.ev .cap{font-size:14px;line-height:20px}.ev-a .cap{font-size:16px;line-height:24px}}
