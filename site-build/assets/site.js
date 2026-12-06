@@ -157,14 +157,36 @@
   if (!reduce) requestAnimationFrame(loop);
 })();
 
-/* ask box -> prefilled email */
+/* answers: posted in place, delivered to Raghav's inbox via FormSubmit */
 (function(){
-  var f = document.getElementById('ask');
-  if (!f) return;
-  f.addEventListener('submit', function(e){
-    e.preventDefault();
-    var q = f.q.value.trim();
-    if (!q) return;
-    location.href = 'mailto:dudejaraghav@gmail.com?subject=' + encodeURIComponent('A question from pandatechie.xyz') + '&body=' + encodeURIComponent(q);
+  var ENDPOINT = 'https://formsubmit.co/ajax/dudejaraghav@gmail.com';
+  document.querySelectorAll('.open-reply').forEach(function(b){
+    b.addEventListener('click', function(){
+      var q = b.closest('.q'); q.classList.add('open');
+      var ta = q.querySelector('textarea'); if (ta) ta.focus();
+    });
+  });
+  document.querySelectorAll('.reply-form').forEach(function(f){
+    f.addEventListener('submit', function(e){
+      e.preventDefault();
+      if (f.querySelector('.hp').value) return;
+      var answer = f.answer.value.trim(); if (!answer) return;
+      var st = f.querySelector('.status'), btn = f.querySelector('button[type=submit]');
+      var q = f.getAttribute('data-question');
+      btn.disabled = true; st.className = 'status tag'; st.textContent = 'Sending…';
+      fetch(ENDPOINT, {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+        body: JSON.stringify({_subject: 'pandatechie: ' + q.slice(0, 80), _template: 'table', _captcha: 'false',
+          question: q, answer: answer, email: f.email.value.trim() || '(not given)', page: location.href})})
+      .then(function(r){ return r.json().then(function(d){ if (!r.ok || String(d.success) !== 'true') throw 0; }); })
+      .then(function(){
+        st.className = 'status tag ok'; st.textContent = 'Received. A human will read it, eventually.';
+        f.answer.value = ''; f.email.value = ''; f.classList.add('sent');
+      })
+      .catch(function(){
+        st.className = 'status tag err';
+        st.innerHTML = 'Didn\'t go through. <a href="mailto:dudejaraghav@gmail.com?subject=' + encodeURIComponent('Re: ' + q) + '&body=' + encodeURIComponent(answer) + '">Email it instead</a>';
+      })
+      .finally(function(){ btn.disabled = false; });
+    });
   });
 })();

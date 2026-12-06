@@ -247,9 +247,8 @@ HOME = """
 <a class="btn" href="/archive/">Read the log</a>
 <a class="link" href="__CALENDLY__" target="_blank" rel="noopener">Book a call <span>→</span></a>
 </div>
-<ul class="key" aria-label="Colour key"><li class="k-human"><i class="dot"></i>human</li><li class="k-machine"><i class="dot"></i>machine</li><li class="k-ok"><i class="dot"></i>shipped</li><li class="k-legacy"><i class="dot"></i>archive</li><li class="hint">Move your cursor over the grid. It replaces the humans.</li></ul>
 </div>
-<div class="portrait"><img src="/assets/raghav-hero.jpg" alt="Raghav" width="800" height="1000"></div>
+<div class="portrait"><picture><source srcset="/assets/raghav-cutout.webp" type="image/webp"><img src="/assets/raghav-cutout.png" alt="Raghav" width="960" height="1200"></picture></div>
 </div>
 </section>
 
@@ -302,14 +301,45 @@ HOME = """
 <section class="section" id="questions">
 <div class="wrap">
 <div class="section-head"><div><span class="tag"><b>[</b> open questions <b>]</b></span><h2 class="h2">Things I haven't settled. Argue with me</h2></div></div>
-<div class="qs">
-<a class="q k-human" href="mailto:dudejaraghav@gmail.com?subject=Re%3A%20processes%20that%20need%20remembering"><span class="tag"><i class="dot"></i>q.01</span><p>If a process only works when someone remembers to do it, is it a process or a hope?</p><span class="link">Argue with me <span>→</span></span></a>
-<a class="q k-machine" href="mailto:dudejaraghav@gmail.com?subject=Re%3A%20measuring%20field%20activity"><span class="tag"><i class="dot"></i>q.02</span><p>Once every system logs every visit, should a field force still be measured on activity at all?</p><span class="link">Argue with me <span>→</span></span></a>
-<a class="q k-ok" href="mailto:dudejaraghav@gmail.com?subject=Re%3A%20the%20invisible%20job"><span class="tag"><i class="dot"></i>q.03</span><p>Which job in your company would nobody notice disappearing for a month?</p><span class="link">Argue with me <span>→</span></span></a>
+<div class="qs"><form class="q k-human reply-form" data-question="In the future of work, who manages the agents, their work and their structure: the CHRO or the CDO?">
+<span class="tag"><i class="dot"></i>q.01</span>
+<p>In the future of work, who manages the agents, their work and their structure: the CHRO or the CDO?</p>
+<button type="button" class="link open-reply">Answer this <span>→</span></button>
+<div class="reply-body">
+<label class="sr" for="a-q.01">Your answer</label>
+<textarea id="a-q.01" name="answer" rows="4" placeholder="Your take" required maxlength="2000"></textarea>
+<input name="email" type="email" placeholder="Email, if you want a reply" autocomplete="email">
+<input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="reply-actions"><button class="btn" type="submit">Send</button><span class="status tag" role="status"></span></div>
 </div>
-<form class="ask" id="ask">
+</form><form class="q k-machine reply-form" data-question="If a bot reads and writes your emails and suggests your next best action, who is working for whom?">
+<span class="tag"><i class="dot"></i>q.02</span>
+<p>If a bot reads and writes your emails and suggests your next best action, who is working for whom?</p>
+<button type="button" class="link open-reply">Answer this <span>→</span></button>
+<div class="reply-body">
+<label class="sr" for="a-q.02">Your answer</label>
+<textarea id="a-q.02" name="answer" rows="4" placeholder="Your take" required maxlength="2000"></textarea>
+<input name="email" type="email" placeholder="Email, if you want a reply" autocomplete="email">
+<input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="reply-actions"><button class="btn" type="submit">Send</button><span class="status tag" role="status"></span></div>
+</div>
+</form><form class="q k-ok reply-form" data-question="Which job in your company would nobody notice disappearing for a month?">
+<span class="tag"><i class="dot"></i>q.03</span>
+<p>Which job in your company would nobody notice disappearing for a month?</p>
+<button type="button" class="link open-reply">Answer this <span>→</span></button>
+<div class="reply-body">
+<label class="sr" for="a-q.03">Your answer</label>
+<textarea id="a-q.03" name="answer" rows="4" placeholder="Your take" required maxlength="2000"></textarea>
+<input name="email" type="email" placeholder="Email, if you want a reply" autocomplete="email">
+<input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="reply-actions"><button class="btn" type="submit">Send</button><span class="status tag" role="status"></span></div>
+</div>
+</form></div>
+<form class="ask reply-form" id="ask" data-question="Ask me anything">
 <label for="ask-q" class="tag">Or ask me anything. A human will read it, unfortunately</label>
-<div class="ask-row"><input id="ask-q" name="q" type="text" placeholder="Your question" autocomplete="off" required><button class="btn" type="submit">Send</button></div>
+<div class="ask-row"><input id="ask-q" name="answer" type="text" placeholder="Your question" autocomplete="off" required maxlength="2000"><input name="email" type="email" placeholder="Email, if you want a reply" autocomplete="email"><button class="btn" type="submit">Send</button></div>
+<input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<span class="status tag" role="status"></span>
 </form>
 </div>
 </section>
@@ -347,7 +377,7 @@ ABOUT = """
 <p>The pattern is the same everywhere. The technology works. What fails is the step where a person has to remember, re-type, forward or approve. So I remove the step, and I write down what that taught me.</p>
 <div class="note-box"><p><strong>A note on the name.</strong> This site started as pandatechie, a blog on Bitcoin, blockchain and the wider tech ecosystem, with __ARCHIVE_COUNT__ posts published since 2020. The name and the archive aren't going anywhere. They're kept in full in <a href="/archive/">the log</a>. What changed is the focus: the front door now leads with the writing and facilitation work that became the main thing.</p></div>
 </div>
-<div><div class="portrait"><img src="/assets/raghav-hero.jpg" alt="Raghav" width="800" height="1000"></div></div>
+<div><div class="portrait"><picture><source srcset="/assets/raghav-cutout.webp" type="image/webp"><img src="/assets/raghav-cutout.png" alt="Raghav" width="960" height="1200"></picture></div></div>
 </div>
 <section class="section" style="border-top:1px solid var(--line)">
 <div class="wrap">

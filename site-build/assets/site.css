@@ -307,3 +307,42 @@ b.hu{color:var(--human)}
 .comments .utterances{max-width:100%}
 
 @media (prefers-reduced-motion:reduce){.rows .tag.live .dot{animation:none}}
+
+/* ================= v2.2: portrait bleeds into the page ================= */
+.portrait{aspect-ratio:auto;border:0;border-radius:0;background:none;overflow:visible;position:relative}
+.portrait img{width:100%;height:auto;object-fit:contain;filter:saturate(.85) contrast(1.03);
+  -webkit-mask-image:linear-gradient(to top,transparent 0,#000 24%);mask-image:linear-gradient(to top,transparent 0,#000 24%)}
+.hero{position:relative;overflow:hidden}
+.hero .wrap{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+.hero .portrait{align-self:end;margin-bottom:-112px;margin-right:-32px;z-index:0}
+.hero [data-enter]{position:relative;z-index:1}
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr}
+  .hero .portrait{max-width:420px;margin:0 auto -64px;width:100%}
+}
+.about-grid .portrait{align-self:start}
+
+/* ================= v2.3: answer in place ================= */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.q{cursor:default}
+.q .open-reply{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;border:0;padding:0 0 4px;cursor:pointer;font-family:var(--sans)}
+.q.open .open-reply{display:none}
+.reply-body{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .35s var(--ease),opacity .25s var(--ease)}
+.reply-body>*{min-height:0}
+.q.open .reply-body{grid-template-rows:1fr;opacity:1}
+.reply-body{display:none}
+.q.open .reply-body{display:flex;flex-direction:column;gap:12px;animation:rise .35s var(--ease) both}
+.reply-form textarea,.reply-form input[type=email]{width:100%;padding:12px 14px;background:var(--bg);border:1px solid var(--line2);border-radius:var(--r);color:var(--ink);font:400 15px/24px var(--sans);resize:vertical;transition:border-color .15s var(--ease)}
+.reply-form textarea:focus,.reply-form input:focus{outline:none;border-color:var(--k,var(--machine))}
+.reply-form ::placeholder{color:var(--ink3)}
+.reply-actions{display:flex;align-items:center;gap:16px}
+.reply-actions .btn{height:40px}
+.status{color:var(--ink2)}
+.status.ok{color:var(--ok)}
+.status.err{color:var(--human)}
+.status.err a{color:var(--ink);border-bottom:1px solid var(--line2)}
+.q.sent p{color:var(--ink2)}
+.ask-row input[type=email]{flex:0 0 240px;height:48px;padding:0 16px}
+.ask .status{display:block;margin-top:12px}
+@media (max-width:720px){.ask-row input[type=email]{flex:auto}}
