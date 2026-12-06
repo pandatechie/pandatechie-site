@@ -106,6 +106,8 @@ def page_shell(title, body, description="Raghav. Digital transformation, sales f
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="tally tag" aria-live="polite" hidden></div>
 <header class="nav">
 <div class="wrap">
 <a href="/" class="logo">pandatechie <small>aka Raghav</small></a>
@@ -141,10 +143,14 @@ def write(rel, html):
         f.write(html)
 
 # ---------------------------------------------------------------- bits
+CAT_COLOR = {"cryptocurrency":"legacy","technology-trends":"machine","ai":"ok","change-management":"human"}
+def cat_class(name):
+    return 'c-' + CAT_COLOR.get(slugify_category(name), 'none')
+
 def post_card(p):
     cat = category_of(p)
-    return f"""<a class="card" href="/archive/{p['slug']}/">
-<span class="tag"><b>[</b> {esc(cat.lower())} <b>]</b></span>
+    return f"""<a class="card {cat_class(cat)}" href="/archive/{p['slug']}/">
+<span class="tag cat"><i class="dot"></i>{esc(cat.lower())}</span>
 <h3 class="h3">{esc(p['title'])}</h3>
 <p>{esc(p.get('excerpt',''))}</p>
 <div class="foot"><span class="tag">{fmt_date(p.get('date',''))}</span><span class="tag">Read →</span></div>
@@ -174,8 +180,8 @@ def render_archive_hub(posts):
     for slug, name, desc, _ in CATEGORY_META:
         n = len(groups.get(slug, []))
         if n:
-            cards += f"""<a class="card" href="/archive/category/{slug}/">
-<span class="tag"><b>[</b> {n} post{'s' if n != 1 else ''} <b>]</b></span>
+            cards += f"""<a class="card {cat_class(slug)}" href="/archive/category/{slug}/">
+<span class="tag cat"><i class="dot"></i>{n} post{'s' if n != 1 else ''}</span>
 <h2 class="h3">{name}</h2><p>{desc}</p>
 <div class="foot"><span class="tag">Open</span><span class="tag">→</span></div></a>"""
         else:
@@ -210,7 +216,7 @@ def render_archive_all(posts):
     render_listing(posts, '/archive/all/', 'archive/all', '[ everything, newest first ]', f'{len(posts)} posts, 2020 to now', 'All posts | Raghav')
 
 def render_post(p):
-    cats = ' '.join(f'<span class="tag"><b>[</b> {esc(c.lower())} <b>]</b></span>' for c in p.get('categories', []))
+    cats = ' '.join(f'<span class="tag cat {cat_class(c)}"><i class="dot"></i>{esc(c.lower())}</span>' for c in p.get('categories', []))
     legacy = ''
     if p.get('archive'):
         legacy = f'<div class="legacy">Published {fmt_date(p.get("date",""))} in the site\'s earlier chapter as a crypto and Web3 blog. Kept as written, for the record.</div>'
@@ -221,6 +227,12 @@ def render_post(p):
 <h1>{esc(p['title'])}</h1>
 {legacy}{cover}
 <div class="prose">{p['html']}</div>
+<section class="reply">
+<span class="tag"><b>[</b> your turn <b>]</b></span>
+<h2 class="h3">Disagree? Good. Say so below</h2>
+<p class="sec">Comments sign in with GitHub. Prefer quiet? <a href="mailto:dudejaraghav@gmail.com?subject={esc('Re: ' + p['title'])}">Email me</a> or <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://pandatechie.xyz/archive/{p['slug']}/" target="_blank" rel="noopener">argue on LinkedIn</a>.</p>
+<div class="comments"><script src="https://utteranc.es/client.js" repo="pandatechie/pandatechie-site" issue-term="pathname" label="comment" theme="github-dark" crossorigin="anonymous" async></script></div>
+</section>
 </div></div></article>"""
     write(f"archive/{p['slug']}/index.html", page_shell(f"{p['title']} | Raghav", body, description=p.get('excerpt', ''), active='archive'))
 
@@ -228,13 +240,14 @@ HOME = """
 <section class="hero">
 <div class="wrap">
 <div data-enter>
-<span class="tag"><b>[</b> human: deprecated <b>]</b></span>
-<h1 class="h1"><span class="strike">Humans</span> are the bottleneck.<br><span class="dim">I automate around them.</span></h1>
+<span class="tag"><b class="hu">[</b> <span class="hu">human</span>: deprecated <b class="hu">]</b></span>
+<h1 class="h1"><span class="strike hu">Humans</span> are the bottleneck.<br><span class="dim">I automate around them.</span></h1>
 <p class="lede">I'm Raghav. I lead digital transformation and sales force effectiveness in pharma, after stints in telecom and auto. Every process I touch ends up with fewer people in it. This site is the post-mortem.</p>
 <div class="actions">
 <a class="btn" href="/archive/">Read the log</a>
 <a class="link" href="__CALENDLY__" target="_blank" rel="noopener">Book a call <span>→</span></a>
 </div>
+<ul class="key" aria-label="Colour key"><li class="k-human"><i class="dot"></i>human</li><li class="k-machine"><i class="dot"></i>machine</li><li class="k-ok"><i class="dot"></i>shipped</li><li class="k-legacy"><i class="dot"></i>archive</li><li class="hint">Move your cursor over the grid. It replaces the humans.</li></ul>
 </div>
 <div class="portrait"><img src="/assets/raghav-hero.jpg" alt="Raghav" width="800" height="1000"></div>
 </div>
@@ -244,10 +257,10 @@ HOME = """
 <div class="wrap">
 <div class="section-head"><div><span class="tag">[ track record ]</span><h2 class="h2">The numbers, for the record</h2></div></div>
 <div class="ledger">
-<div><div class="fig" data-val="__ARCHIVE_COUNT__">__ARCHIVE_COUNT__</div><p>posts written since 2020</p></div>
-<div><div class="fig" data-val="50+">50+</div><p>cohorts of humans facilitated</p></div>
-<div><div class="fig" data-val="9.2">9.2</div><p>average rating, from humans</p></div>
-<div><div class="fig" data-val="3">3</div><p>industries with the same bottleneck</p></div>
+<div class="k-legacy"><div class="fig" data-val="__ARCHIVE_COUNT__">__ARCHIVE_COUNT__</div><p>posts written since 2020</p></div>
+<div class="k-human"><div class="fig" data-val="50+">50+</div><p>cohorts of humans facilitated</p></div>
+<div class="k-ok"><div class="fig" data-val="9.2">9.2</div><p>average rating, from humans</p></div>
+<div class="k-machine"><div class="fig" data-val="3">3</div><p>industries with the same bottleneck</p></div>
 </div>
 </div>
 </section>
@@ -256,10 +269,10 @@ HOME = """
 <div class="wrap">
 <div class="section-head"><div><span class="tag">[ what i do ]</span><h2 class="h2">What I do</h2></div></div>
 <ul class="rows">
-<li><span></span><h3 class="h3">Process and digital work</h3><p>Closing the gap between how work is supposed to happen and how it actually does. Usually the gap is a person.</p></li>
-<li><span></span><h3 class="h3">Facilitation</h3><p>Cohorts and workshops, 50+ so far, rated 9.2. Yes, I teach humans. Someone has to explain how to hand the work over.</p></li>
-<li><span></span><h3 class="h3">Writing</h3><p>Notes on technology, process and whatever is breaking somewhere interesting.</p></li>
-<li><span></span><h3 class="h3">Cross-industry view</h3><p>Telecom, auto, pharma. The same operating problem in different clothes. The clothes had people in them.</p></li>
+<li class="k-machine"><i class="dot"></i><h3 class="h3">Process and digital work</h3><p>Closing the gap between how work is supposed to happen and how it actually does. Usually the gap is a person.</p></li>
+<li class="k-human"><i class="dot"></i><h3 class="h3">Facilitation</h3><p>Cohorts and workshops, 50+ so far, rated 9.2. Yes, I teach humans. Someone has to explain how to hand the work over.</p></li>
+<li class="k-legacy"><i class="dot"></i><h3 class="h3">Writing</h3><p>Notes on technology, process and whatever is breaking somewhere interesting.</p></li>
+<li class="k-ok"><i class="dot"></i><h3 class="h3">Cross-industry view</h3><p>Telecom, auto, pharma. The same operating problem in different clothes. The clothes had people in them.</p></li>
 </ul>
 </div>
 </section>
@@ -268,21 +281,36 @@ HOME = """
 <div class="wrap">
 <div class="section-head"><div><span class="tag">[ the route so far ]</span><h2 class="h2">Telecom, auto, pharma</h2></div><a class="link" href="/about/">Read the full story <span>→</span></a></div>
 <ul class="rows">
-<li><span></span><h3 class="h3">Vodafone</h3><p>Telecom. Cut my teeth on scale, across a distributed field organisation.</p></li>
-<li><span></span><h3 class="h3">CEAT Tyres</h3><p>Auto. Carried that discipline into channel and dealer performance systems.</p></li>
-<li><span></span><h3 class="h3">RPG Life Sciences</h3><p>Pharma, now. Heading digital, innovation and sales force effectiveness.</p></li>
+<li class="k-none"><span class="tag">past</span><h3 class="h3">Vodafone</h3><p>Telecom. Cut my teeth on scale, across a distributed field organisation.</p></li>
+<li class="k-none"><span class="tag">past</span><h3 class="h3">CEAT Tyres</h3><p>Auto. Carried that discipline into channel and dealer performance systems.</p></li>
+<li class="k-ok"><span class="tag live"><i class="dot"></i>now</span><h3 class="h3">RPG Life Sciences</h3><p>Pharma, now. Heading digital, innovation and sales force effectiveness.</p></li>
 </ul>
 </div>
 </section>
 
 <section class="thesis">
-<div class="wrap"><p>Most of what breaks in a company isn't the technology. <em>It's what happens after it ships. Mostly, it's people.</em></p></div>
+<div class="wrap"><p>Most of what breaks in a company isn't the technology. <em>It's what happens after it ships.</em> <span class="hu">Mostly, it's people.</span></p></div>
 </section>
 
 <section class="section">
 <div class="wrap">
 <div class="section-head"><div><span class="tag">[ the log ]</span><h2 class="h2">Writing, new and old</h2></div><a class="link" href="/archive/">Full log <span>→</span></a></div>
 <div class="cards">__LOG_CARDS__</div>
+</div>
+</section>
+
+<section class="section" id="questions">
+<div class="wrap">
+<div class="section-head"><div><span class="tag"><b>[</b> open questions <b>]</b></span><h2 class="h2">Things I haven't settled. Argue with me</h2></div></div>
+<div class="qs">
+<a class="q k-human" href="mailto:dudejaraghav@gmail.com?subject=Re%3A%20processes%20that%20need%20remembering"><span class="tag"><i class="dot"></i>q.01</span><p>If a process only works when someone remembers to do it, is it a process or a hope?</p><span class="link">Argue with me <span>→</span></span></a>
+<a class="q k-machine" href="mailto:dudejaraghav@gmail.com?subject=Re%3A%20measuring%20field%20activity"><span class="tag"><i class="dot"></i>q.02</span><p>Once every system logs every visit, should a field force still be measured on activity at all?</p><span class="link">Argue with me <span>→</span></span></a>
+<a class="q k-ok" href="mailto:dudejaraghav@gmail.com?subject=Re%3A%20the%20invisible%20job"><span class="tag"><i class="dot"></i>q.03</span><p>Which job in your company would nobody notice disappearing for a month?</p><span class="link">Argue with me <span>→</span></span></a>
+</div>
+<form class="ask" id="ask">
+<label for="ask-q" class="tag">Or ask me anything. A human will read it, unfortunately</label>
+<div class="ask-row"><input id="ask-q" name="q" type="text" placeholder="Your question" autocomplete="off" required><button class="btn" type="submit">Send</button></div>
+</form>
 </div>
 </section>
 

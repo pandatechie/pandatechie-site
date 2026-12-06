@@ -70,3 +70,101 @@
   var ledger = document.querySelector('.ledger');
   if (ledger) io.observe(ledger);
 })();
+
+/* v2.1 — background field: a grid of machines with humans creeping back in.
+   The cursor automates them. Quiet by default, alive when you touch it. */
+(function(){
+  var cv = document.getElementById('field');
+  if (!cv) return;
+  if (!document.querySelector('.hero, .page-head, .nf')) { cv.remove(); return; }
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ctx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var GAP = 28, cols, rows, cells, W, H;
+  var mx = -9999, my = -9999, last = 0, t = 0, count = 0, running = true;
+  var tally = document.querySelector('.tally');
+  var C = {m: [90,185,252], h: [255,122,89]};
+
+  function size(){
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cols = Math.ceil(W / GAP) + 1; rows = Math.ceil(H / GAP) + 1;
+    cells = new Array(cols * rows);
+    for (var i = 0; i < cells.length; i++) cells[i] = {h: Math.random() < 0.025 ? 1 : 0, f: 0};
+    if (reduce) draw();
+  }
+  function rgba(c, a){ return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+
+  function draw(){
+    ctx.clearRect(0, 0, W, H);
+    var off = GAP / 2;
+    for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) {
+      var cell = cells[r * cols + c], x = c * GAP + off - GAP / 2 + 14, y = r * GAP + 14;
+      var dx = x - mx, dy = y - my, d = Math.sqrt(dx * dx + dy * dy);
+      var near = d < 180 ? 1 - d / 180 : 0;
+      if (cell.h) {
+        if (d < 72 && !reduce) { cell.h = 0; cell.f = 1; bump(); }
+        else {
+          ctx.fillStyle = rgba(C.h, 0.85);
+          ctx.beginPath(); ctx.arc(x, y, 1.8, 0, 6.283); ctx.fill();
+          continue;
+        }
+      }
+      var wave = reduce ? 0 : Math.sin(t * 0.0012 + c * 0.35 + r * 0.22) * 0.04;
+      var a = 0.3 + wave + near * 0.5, rad = 1.3 + near * 0.8;
+      ctx.fillStyle = rgba(C.m, a);
+      ctx.beginPath(); ctx.arc(x, y, rad, 0, 6.283); ctx.fill();
+      if (cell.f > 0) {
+        ctx.strokeStyle = rgba(C.m, cell.f * 0.8);
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(x, y, 2 + (1 - cell.f) * 8, 0, 6.283); ctx.stroke();
+        cell.f = Math.max(0, cell.f - 0.035);
+      }
+    }
+  }
+  function bump(){
+    count++;
+    if (!tally) return;
+    tally.innerHTML = '<b>' + count + '</b> human' + (count === 1 ? '' : 's') + ' automated this visit';
+    tally.hidden = false;
+  }
+  function spawn(){
+    var humans = 0;
+    for (var i = 0; i < cells.length; i++) humans += cells[i].h;
+    if (humans < cells.length * 0.04) {
+      var k = (Math.random() * cells.length) | 0;
+      if (!cells[k].h) cells[k].h = 1;
+    }
+  }
+  function loop(now){
+    if (!running) return;
+    requestAnimationFrame(loop);
+    if (now - last < 33) return;   // ~30fps is plenty for dots
+    t = now; last = now;
+    if (Math.random() < 0.12) spawn();
+    draw();
+  }
+
+  window.addEventListener('resize', size);
+  window.addEventListener('pointermove', function(e){ mx = e.clientX; my = e.clientY; }, {passive: true});
+  window.addEventListener('pointerdown', function(e){ mx = e.clientX; my = e.clientY; }, {passive: true});
+  document.addEventListener('pointerleave', function(){ mx = my = -9999; });
+  document.addEventListener('visibilitychange', function(){
+    running = !document.hidden && !reduce;
+    if (running) requestAnimationFrame(loop);
+  });
+  size();
+  if (!reduce) requestAnimationFrame(loop);
+})();
+
+/* ask box -> prefilled email */
+(function(){
+  var f = document.getElementById('ask');
+  if (!f) return;
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var q = f.q.value.trim();
+    if (!q) return;
+    location.href = 'mailto:dudejaraghav@gmail.com?subject=' + encodeURIComponent('A question from pandatechie.xyz') + '&body=' + encodeURIComponent(q);
+  });
+})();
