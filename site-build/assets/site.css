@@ -75,7 +75,7 @@ ul,ol{padding:0;list-style:none}
 
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:var(--r);font:500 15px/1 var(--sans);background:var(--ink);color:var(--bg);border:1px solid var(--ink);cursor:pointer;transition:background .15s var(--ease),color .15s var(--ease),transform .1s var(--ease),border-color .15s var(--ease)}
-.btn:hover{background:#fff;border-color:#fff}
+.btn:hover{background:var(--btn-hover,#fff);border-color:var(--btn-hover,#fff)}
 .btn:active{transform:scale(.98)}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
 .btn.ghost:hover{border-color:var(--ink);background:transparent;color:var(--ink)}
@@ -205,7 +205,7 @@ ul,ol{padding:0;list-style:none}
 .post .meta{display:flex;gap:16px;flex-wrap:wrap}
 .legacy{margin-top:32px;padding:16px 20px;border:1px solid var(--line);border-radius:var(--r);background:var(--raise);color:var(--ink2);font-size:14px;line-height:24px}
 .post .cover{margin-top:40px;border-radius:var(--r);border:1px solid var(--line);width:100%}
-.prose{margin-top:48px;font-size:18px;line-height:32px;color:#d3d9e2}
+.prose{margin-top:48px;font-size:18px;line-height:32px;color:var(--prose,#d3d9e2)}
 .prose>*+*{margin-top:20px}
 .prose h2{font-size:28px;line-height:36px;letter-spacing:-.025em;font-weight:500;color:var(--ink);margin-top:56px}
 .prose h3{font-size:21px;line-height:28px;font-weight:500;color:var(--ink);margin-top:40px}
@@ -403,3 +403,41 @@ b.hu{color:var(--human)}
   .ev-g{grid-row:span 1}.ev-f{grid-row:span 1}
 }
 @media (max-width:560px){.ev-grid{grid-auto-rows:140px}.ev .cap{font-size:14px;line-height:20px}.ev-a .cap{font-size:16px;line-height:24px}}
+
+/* ================= v2.9: light mode ================= */
+[data-theme="light"]{
+  --bg:#f4f5f2;
+  --raise:#ffffff;
+  --raise2:#eceee9;
+  --line:rgba(20,24,33,.10);
+  --line2:rgba(20,24,33,.18);
+  --ink:#141821;
+  --ink2:#4a5261;
+  --ink3:#6b7383;
+  --acc:#1a73b8;
+  --machine:#1a73b8;
+  --human:#d4512f;
+  --ok:#1b8a57;
+  --legacy:#a8731a;
+  --prose:#2a303b;
+  --btn-hover:#000;
+}
+[data-theme="light"] ::selection{color:#fff}
+html{transition:background-color .3s var(--ease)}
+body,.nav,.card,.q,.ev,.note-box,.legacy,.tally{transition:background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+/* photo captions stay light on their dark scrim in both themes */
+.ev .cap{color:#e9edf3}
+.ev figcaption .tag{color:#b9c1cd}
+[data-theme="light"] .ev{--human:#ff7a59;--machine:#5ab9fc;--ok:#5fd39a;--legacy:#e8b35a}
+[data-theme="light"] .portrait img{filter:saturate(.9) contrast(1.02)}
+
+.theme-btn{position:fixed;left:24px;bottom:24px;z-index:40;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  background:var(--raise);color:var(--ink);border:1px solid var(--line2);cursor:pointer;
+  box-shadow:0 2px 8px rgba(0,0,0,.18);transition:background-color .3s var(--ease),color .3s var(--ease),border-color .2s var(--ease),transform .1s var(--ease)}
+.theme-btn:hover{border-color:var(--ink)}
+.theme-btn:active{transform:scale(.94)}
+.theme-btn svg{grid-area:1/1;transition:opacity .25s var(--ease),transform .4s var(--ease)}
+.theme-btn .i-sun{opacity:0;transform:rotate(-90deg) scale(.6)}
+[data-theme="light"] .theme-btn .i-sun{opacity:1;transform:none}
+[data-theme="light"] .theme-btn .i-moon{opacity:0;transform:rotate(90deg) scale(.6)}
+@media (max-width:720px){.theme-btn{left:16px;bottom:16px}.tally{right:16px;bottom:16px}}

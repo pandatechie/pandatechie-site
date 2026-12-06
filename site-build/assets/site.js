@@ -82,7 +82,10 @@
   var GAP = 28, cols, rows, cells, W, H;
   var mx = -9999, my = -9999, last = 0, t = 0, count = 0, running = true;
   var tally = document.querySelector('.tally');
-  var C = {m: [90,185,252], h: [255,122,89]};
+  var C = {m: [90,185,252], h: [255,122,89]}, LIGHT = false;
+  function theme(){ LIGHT = document.documentElement.getAttribute('data-theme') === 'light';
+    C = LIGHT ? {m: [26,115,184], h: [212,81,47]} : {m: [90,185,252], h: [255,122,89]}; if (reduce && cells) draw(); }
+  document.addEventListener('themechange', theme); theme();
 
   function size(){
     W = window.innerWidth; H = window.innerHeight;
@@ -346,4 +349,28 @@
   mimg.onerror = function(){ if (mimg.src.indexOf('.png') < 0) mimg.src = '/assets/raghav-machine.png'; };
   mimg.src = '/assets/raghav-machine.webp';
   if (img.complete && img.naturalWidth) ready(); else img.addEventListener('load', ready);
+})();
+
+/* theme switch: dark by default, remembered per browser */
+(function(){
+  var btn = document.querySelector('.theme-btn'), root = document.documentElement;
+  if (!btn) return;
+  function sync(){
+    var light = root.getAttribute('data-theme') === 'light';
+    btn.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+    var meta = document.querySelector('meta[name=theme-color]'); if (meta) meta.content = light ? '#f4f5f2' : '#0a0d14';
+    var fr = document.querySelector('.utterances-frame');
+    if (fr) fr.contentWindow.postMessage({type: 'set-theme', theme: light ? 'github-light' : 'github-dark'}, 'https://utteranc.es');
+  }
+  btn.addEventListener('click', function(){
+    var light = root.getAttribute('data-theme') !== 'light';
+    if (light) root.setAttribute('data-theme', 'light'); else root.removeAttribute('data-theme');
+    try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch(e) {}
+    sync(); document.dispatchEvent(new Event('themechange'));
+  });
+  sync();
+  // utterances loads late: set its theme once it is there
+  var s = document.querySelector('.comments script');
+  if (s && root.getAttribute('data-theme') === 'light') s.setAttribute('theme', 'github-light');
+  window.addEventListener('message', function(e){ if (e.origin === 'https://utteranc.es') sync(); });
 })();
