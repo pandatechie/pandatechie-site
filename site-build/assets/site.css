@@ -370,3 +370,9 @@ b.hu{color:var(--human)}
   .q .reply-body{grid-column:1}
   .q .open-reply{justify-self:start;margin-top:8px}
 }
+
+/* ================= v2.5: dissolving portrait ================= */
+.hero .portrait .pix{position:absolute;top:0;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to top,transparent 0,#000 24%);mask-image:linear-gradient(to top,transparent 0,#000 24%)}
+.hero .portrait.live img{opacity:0}
+.hero .portrait{animation:none}
