@@ -191,96 +191,140 @@
   });
 })();
 
-/* v2.5 — the portrait dissolves. Left of the line, pixels fly off like the old
-   Windows flag; on the line, the face keeps flickering between skin and machine. */
+/* v2.6 — the portrait converts. Skin peels off in pixels and flies away on the
+   wind, revealing the machine underneath. Holds, then the skin flies back. Loops. */
 (function(){
   var por = document.querySelector('.hero .portrait');
-  if (!por || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!por) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var img = por.querySelector('img');
-  var cv, ctx, off, W, H, EXT, S, blocks = [], dpr = Math.min(window.devicePixelRatio || 1, 2);
-  var running = true, visible = true, t0 = performance.now(), last = 0;
-  var L = 0.385, R = 0.43;              // dissolve line and machine band, as a share of photo width
+  var mimg = new Image();
+  var cv, ctx, off, mach, W, H, EXT, S, blocks = [], parts = [], eye = null;
+  var dpr = Math.min(window.devicePixelRatio || 1, 2), running = true, visible = true, t0 = 0, last = 0;
+  var A = 1400, B = 5200, C = 4200, D = 1500, T = A + B + C + D;
   var CY = [90,185,252], CO = [255,122,89];
 
-  function mix(a, b, k){ return Math.round(a + (b - a) * k); }
+  function ease(x){ return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+  function progress(t){
+    var u = t % T;
+    if (u < A) return {p: 0, ph: 'a'};
+    if (u < A + B) return {p: ease((u - A) / B), ph: 'b'};
+    if (u < A + B + C) return {p: 1, ph: 'c'};
+    return {p: 1 - ease((u - A - B - C) / D), ph: 'd'};
+  }
+  function rgb(c, a){ return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (a == null ? 1 : a) + ')'; }
 
   function layout(){
     W = por.clientWidth; H = Math.round(W * 1.25);
     if (!W) return false;
-    EXT = Math.round(W * 0.95);
+    EXT = Math.round(W * 0.9);
     cv.style.width = (W + EXT) + 'px'; cv.style.height = H + 'px'; cv.style.left = (-EXT) + 'px';
     cv.width = (W + EXT) * dpr; cv.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     off = document.createElement('canvas'); off.width = W; off.height = H;
     var o = off.getContext('2d'); o.drawImage(img, 0, 0, W, H);
-    var d = o.getImageData(0, 0, W, H).data;
-    S = Math.max(6, Math.round(W / 60));
+    mach = document.createElement('canvas'); mach.width = W; mach.height = H;
+    var m = mach.getContext('2d'); m.drawImage(mimg, 0, 0, W, H);
+    var hd = o.getImageData(0, 0, W, H).data, md = m.getImageData(0, 0, W, H).data;
+    S = Math.max(6, Math.round(W / 56));
     blocks = [];
-    var xmax = W * (R + 0.04);
-    for (var y = 0; y < H * 0.86; y += S) for (var x = 0; x < xmax; x += S) {
-      var r = 0, g = 0, b = 0, a = 0, n = 0;
-      for (var sy = 1; sy < S; sy += Math.ceil(S / 3)) for (var sx = 1; sx < S; sx += Math.ceil(S / 3)) {
-        var px = Math.min(W - 1, x + sx), py = Math.min(H - 1, y + sy), i = (py * W + px) * 4;
-        r += d[i]; g += d[i + 1]; b += d[i + 2]; a += d[i + 3]; n++;
-      }
-      a /= n; if (a < 90) continue;
-      blocks.push({x: x, y: y, r: r / n | 0, g: g / n | 0, b: b / n | 0,
-        ph: Math.random(), sp: 0.6 + Math.random() * 1.4, dur: 2.6 + Math.random() * 3.4,
-        drift: Math.random() - 0.5, tint: Math.random()});
+    var x0 = W, x1 = 0, ex = 0, ey = 0, ew = 0;
+    for (var py = 0; py < H; py += 2) for (var px = 0; px < W * 0.6; px += 2) {
+      var q = (py * W + px) * 4;
+      if (md[q + 3] > 120) { if (px < x0) x0 = px; if (px > x1) x1 = px; }
+      var bl = md[q + 2], gr = md[q + 1], rd = md[q];
+      if (md[q + 3] > 200 && bl > 200 && bl - rd > 90) { var wgt = bl - rd; ex += px * wgt; ey += py * wgt; ew += wgt; }
+    }
+    if (ew) eye = {x: ex / ew, y: ey / ew};
+    for (var y = 0; y < H; y += S) for (var x = 0; x < W * 0.6; x += S) {
+      var cx = Math.min(W - 1, x + (S >> 1)), cy = Math.min(H - 1, y + (S >> 1)), i = (cy * W + cx) * 4;
+      if (md[i + 3] < 110) continue;
+      blocks.push({x: x, y: y, r: hd[i], g: hd[i + 1], b: hd[i + 2],
+        o: ((x - x0) / Math.max(1, x1 - x0)) * 0.72 + Math.random() * 0.26,
+        c: false, tc: -1e9, tr: -1e9, tint: Math.random(), drift: Math.random() - 0.5, ph: Math.random() * 6.283,
+        fl: 1300 + Math.random() * 900});
     }
     return true;
   }
 
-  function edge(y, t){ return Math.sin(y * 0.016 + t * 0.0007) * W * 0.014 + Math.sin(y * 0.047 - t * 0.0011) * W * 0.006; }
+  function flight(b, f){
+    var f2 = f * f;
+    return {dx: -f2 * (EXT * 0.75 + b.x * 0.4) - f * S * 2.5,
+            dy: Math.sin(f * 2.4 + b.y * 0.013) * S * 2 * f + b.drift * S * 6 * f};
+  }
+  function patch(b, x, y, sz, a){
+    ctx.globalAlpha = a;
+    if (b.tint < 0.22) { ctx.fillStyle = rgb(CO); ctx.fillRect(x, y, sz, sz * 0.86); }
+    else if (b.tint < 0.32) { ctx.fillStyle = rgb(CY); ctx.fillRect(x, y, sz, sz * 0.86); }
+    else ctx.drawImage(off, b.x, b.y, S, S, x, y, sz, sz * 0.86);
+    ctx.globalAlpha = 1;
+  }
+
+  function draw(now, P, ph){
+    ctx.clearRect(0, 0, W + EXT, H);
+    ctx.drawImage(off, EXT, 0);
+    var gap = 1;
+    for (var k = 0; k < blocks.length; k++) {
+      var b = blocks[k], conv = P >= b.o;
+      if (conv && !b.c) { b.c = true; b.tc = now; }
+      else if (!conv && b.c) { b.c = false; b.tr = now; }
+      var hx = EXT + b.x;
+      if (b.c) {
+        ctx.drawImage(mach, b.x, b.y, S, S, hx, b.y, S, S);
+      } else {
+        var back = now - b.tr;
+        if (back < 900) {
+          // skin flying back in: home shows machine until it lands
+          var f = 1 - back / 900;
+          ctx.drawImage(mach, b.x, b.y, S, S, hx, b.y, S, S);
+          var fl = flight(b, f);
+          patch(b, hx + fl.dx, b.y + fl.dy, (S - gap) * (1 - 0.4 * f), 1 - f * 0.7);
+        } else if (ph === 'b' && b.o - P < 0.07 && b.o - P > 0) {
+          // transition front: glitching between skin and machine
+          if (Math.sin(now * 0.02 + b.ph) > 0.2) ctx.drawImage(mach, b.x, b.y, S, S, hx, b.y, S, S);
+          else { ctx.fillStyle = rgb([Math.round(b.r * 0.5 + CY[0] * 0.5), Math.round(b.g * 0.5 + CY[1] * 0.5), Math.round(b.b * 0.5 + CY[2] * 0.5)]); ctx.fillRect(hx, b.y, S - gap, S - gap); }
+        }
+      }
+      var age = now - b.tc;
+      if (b.c && age < b.fl) {
+        var f = age / b.fl, fl = flight(b, f);
+        patch(b, hx + fl.dx, b.y + fl.dy, (S - gap) * (1 - 0.45 * f), Math.pow(1 - f, 1.3));
+      }
+    }
+    // a thin trail keeps blowing off the machine side while it holds
+    if (ph === 'c' && Math.random() < 0.5 && blocks.length) {
+      var src = blocks[(Math.random() * blocks.length) | 0];
+      if (src.x < W * 0.33) parts.push({b: src, t: now, fl: 1400 + Math.random() * 800});
+    }
+    for (var n = parts.length - 1; n >= 0; n--) {
+      var pt = parts[n], f = (now - pt.t) / pt.fl;
+      if (f >= 1) { parts.splice(n, 1); continue; }
+      var fl = flight(pt.b, f);
+      ctx.globalAlpha = Math.pow(1 - f, 1.5) * 0.8;
+      ctx.fillStyle = pt.b.tint < 0.4 ? rgb(CO) : pt.b.tint < 0.6 ? rgb(CY) : rgb([pt.b.r, pt.b.g, pt.b.b]);
+      var sz = (S - 1) * (0.7 - 0.4 * f);
+      ctx.fillRect(EXT + pt.b.x + fl.dx, pt.b.y + fl.dy, sz, sz * 0.86);
+      ctx.globalAlpha = 1;
+    }
+    // the eye comes on once it is mostly machine
+    if (eye && P > 0.55) {
+      var k3 = Math.min(1, (P - 0.55) / 0.3) * (0.75 + 0.25 * Math.sin(now * 0.004));
+      var gx = EXT + eye.x, gy = eye.y, rad = S * 3.2;
+      ctx.globalCompositeOperation = 'lighter';
+      var g = ctx.createRadialGradient(gx, gy, 0, gx, gy, rad);
+      g.addColorStop(0, rgb(CY, 0.55 * k3)); g.addColorStop(1, rgb(CY, 0));
+      ctx.fillStyle = g; ctx.fillRect(gx - rad, gy - rad, rad * 2, rad * 2);
+      ctx.globalCompositeOperation = 'source-over';
+    }
+  }
 
   function frame(now){
     if (!running) return;
     requestAnimationFrame(frame);
     if (!visible || now - last < 30) return;
     last = now;
-    var t = now - t0;
-    ctx.clearRect(0, 0, W + EXT, H);
-
-    // intact photo, right of the wavy machine band
-    ctx.save(); ctx.beginPath(); ctx.moveTo(EXT + W, 0); ctx.lineTo(EXT + W, H);
-    for (var y = H; y >= 0; y -= 8) ctx.lineTo(EXT + W * R + edge(y, t), y);
-    ctx.closePath(); ctx.clip(); ctx.drawImage(off, EXT, 0); ctx.restore();
-
-    var band = W * (R - L), gap = S > 7 ? 1.5 : 1;
-    for (var k = 0; k < blocks.length; k++) {
-      var b = blocks[k], e = edge(b.y, t), lx = W * L + e, rx = W * R + e;
-      if (b.x >= rx) continue;
-      var x = EXT + b.x, s = S - gap;
-      if (b.x >= lx) {
-        // machine band: pixelated skin that keeps flipping to machine
-        var p = 1 - (b.x - lx) / band;
-        var m = Math.sin(t * 0.0035 * b.sp + b.ph * 6.283) * 0.5 + 0.5;
-        if (m < 0.15 + p * 0.5) {
-          var k2 = b.tint > 0.85 ? 0.95 : 0.65;
-          ctx.fillStyle = 'rgb(' + mix(b.r, CY[0], k2) + ',' + mix(b.g, CY[1], k2) + ',' + mix(b.b, CY[2], k2) + ')';
-        } else ctx.fillStyle = 'rgb(' + b.r + ',' + b.g + ',' + b.b + ')';
-        ctx.fillRect(x, b.y, s, s);
-        continue;
-      }
-      // dissolve: sit a moment, then fly left on a wavy wind
-      var depth = Math.min(1, (lx - b.x) / (W * L));
-      var u = ((t / 1000) / b.dur + b.ph) % 1, home = 0.42 * (1 - depth);
-      if (u < home) {
-        ctx.fillStyle = 'rgb(' + mix(b.r, CY[0], 0.22) + ',' + mix(b.g, CY[1], 0.22) + ',' + mix(b.b, CY[2], 0.22) + ')';
-        ctx.fillRect(x, b.y, s, s);
-        continue;
-      }
-      var f = (u - home) / (1 - home), f2 = f * f;
-      var dx = -f2 * (EXT * 0.62 + b.x * 0.5) - f * S * 3;
-      var dy = Math.sin(f * 2.6 + b.y * 0.012 + t * 0.0009) * S * 2.2 * f + b.drift * S * 5 * f;
-      var sz = s * (1 - 0.45 * f), a = Math.pow(1 - f, 1.4);
-      var col = b.tint < 0.3 ? CO : b.tint < 0.5 ? CY : null, ck = Math.min(1, f * 1.6);
-      var rr = col ? mix(b.r, col[0], ck) : b.r, gg = col ? mix(b.g, col[1], ck) : b.g, bb = col ? mix(b.b, col[2], ck) : b.b;
-      ctx.globalAlpha = a;
-      ctx.fillStyle = 'rgb(' + rr + ',' + gg + ',' + bb + ')';
-      ctx.fillRect(x + dx, b.y + dy, sz, sz * 0.86);
-      ctx.globalAlpha = 1;
-    }
+    var pr = progress(now - t0);
+    draw(now, pr.p, pr.ph);
   }
 
   function start(){
@@ -290,9 +334,16 @@
     if (!layout()) return;
     por.classList.add('live');
     var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(layout, 150); });
+    if (reduce) { blocks.forEach(function(b){ b.c = true; b.tc = -1e9; }); draw(performance.now(), 1, 'c'); return; }
     document.addEventListener('visibilitychange', function(){ running = !document.hidden; if (running) requestAnimationFrame(frame); });
     if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ visible = es[0].isIntersecting; }).observe(por);
+    t0 = performance.now();
     requestAnimationFrame(frame);
   }
-  if (img.complete && img.naturalWidth) start(); else img.addEventListener('load', start);
+  var pending = 2;
+  function ready(){ if (--pending === 0) start(); }
+  mimg.onload = ready;
+  mimg.onerror = function(){ if (mimg.src.indexOf('.png') < 0) mimg.src = '/assets/raghav-machine.png'; };
+  mimg.src = '/assets/raghav-machine.webp';
+  if (img.complete && img.naturalWidth) ready(); else img.addEventListener('load', ready);
 })();
